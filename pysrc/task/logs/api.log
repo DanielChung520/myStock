@@ -1,0 +1,23 @@
+INFO:task.core.task_manager:Celery 初始化成功
+INFO:task.core.task_manager:Celery 初始化成功
+INFO:__main__:啟動任務管理API服務器: 0.0.0.0:5001
+ * Serving Flask app 'task.core.api_server'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.1.102:5001
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:36:00] "GET /health HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:36:15] "GET /health HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:36:15] "GET /health HTTP/1.1" 200 -
+INFO:task.core.celery_app_simple:簡化版Celery定時任務配置完成
+INFO:task.core.task_manager:任務 2450f3929e72a1255d6c8caaaaa09b37 正在執行或等待中，狀態: PENDING
+WARNING:task.core.task_manager:任務已存在，跳過重複提交: 2450f3929e72a1255d6c8caaaaa09b37
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:36:15] "POST /api/tasks/submit HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:36:18] "GET /api/queues/status HTTP/1.1" 200 -
+INFO:task.core.task_manager:任務 7bb77994c6e853af71d77ce48e8d7804 正在執行或等待中，狀態: PENDING
+WARNING:task.core.task_manager:任務已存在，跳過重複提交: 7bb77994c6e853af71d77ce48e8d7804
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:44:44] "POST /api/tasks/submit HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:44:53] "[33mGET /api/tasks/status/7bb77994c6e853af71d77ce48e8d7804 HTTP/1.1[0m" 404 -
+INFO:werkzeug:127.0.0.1 - - [23/Jun/2025 00:45:07] "GET /api/queues/status HTTP/1.1" 200 -

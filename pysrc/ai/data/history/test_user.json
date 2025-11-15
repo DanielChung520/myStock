@@ -1,0 +1,472 @@
+{
+  "ffa4e98c-40db-486d-b804-75f0a06d9df8": {
+    "created_at": "2025-06-19 18:52:34",
+    "user_role": "default",
+    "title": "新對話 2025-06-19 18:52",
+    "messages": [
+      {
+        "role": "user",
+        "content": "",
+        "timestamp": "2025-06-19 18:53:26"
+      },
+      {
+        "role": "assistant",
+        "content": "Hello! It seems like your message might be incomplete. How can I assist you today?",
+        "timestamp": "2025-06-19 18:53:26",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 19:08:27"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一個由 OpenAI 开发的人工智能助手，专门设计用来帮助解答问题、提供信息、进行对话等多种功能。无论你有关于学习、日常生活、工作或任何其他话题的疑问，我都在这里努力为你提供帮助。有什么我可以帮你的吗？",
+        "timestamp": "2025-06-19 19:08:27",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:02:53"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一个由 OpenAI 开发的人工智能，旨在提供信息帮助、解答疑问、进行对话等功能。我能够处理各种主题的问题，从科技、历史到日常生活等等。如果你有任何问题或需要帮助，随时可以问我！",
+        "timestamp": "2025-06-19 20:02:53",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:06:35"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一个人工智能助手，由 OpenAI 设计和开发。我的主要功能是提供信息、解答问题、进行对话和协助用户解决各种问题。我可以帮助你获取知识、解决疑惑、提供生活建议等。无论你需要学术信息、生活指南还是简单的闲聊，我都在这里帮助你。希望我们能够愉快地交流！有什么我可以帮你的吗？",
+        "timestamp": "2025-06-19 20:06:35",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:07:37"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一个由 OpenAI 开发的人工智能助手，专为提供信息帮助、解答疑问、进行对话等功能而设计。我可以处理多种主题的问题，涵盖科技、历史、文化、生活建议等领域。我的目标是提供准确、有用的信息，帮助你解决问题或增加知识。如果你有任何问题或需要帮助，随时可以向我咨询！",
+        "timestamp": "2025-06-19 20:07:37",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:11:44"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一个由 OpenAI 开发的人工智能助手，专为帮助用户解答问题、提供信息和进行对话而设计。我可以在多种领域提供支持，包括科技、历史、艺术、日常生活等。无论你需要学术信息、生活建议还是简单的闲聊，我都在这里帮助你。希望我们能够愉快地交流！如有任何问题，随时欢迎提问。",
+        "timestamp": "2025-06-19 20:11:44",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:13:46"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一个由 OpenAI 开发的人工智能助手，旨在提供信息帮助、解答疑问、进行对话等多种功能。我能够处理各种主题的问题，从科技、历史到日常生活等等。如果你有任何问题或需要帮助，随时可以问我！",
+        "timestamp": "2025-06-19 20:13:46",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:15:31"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！很高兴为你服务。我是一个人工智能助手，由 OpenAI 设计和开发。我的主要功能是提供信息帮助、解答问题和进行对话。我可以协助你处理从科技、历史到日常生活等各种问题。无论你需要获取信息、寻求建议还是简单的闲聊，我都在这里帮助你。希望我们能够愉快地交流！有什么我可以为你做的吗？",
+        "timestamp": "2025-06-19 20:15:31",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:16:56"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:16:56",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:17:23"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:17:23",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:18:11"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:18:11",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:19:07"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:19:07",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:21:24"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:21:24",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:22:58"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:22:58",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:25:37"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:25:37",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:26:18"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:26:18",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:29:44"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好 ，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:29:44",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:31:40"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好 ，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:31:40",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:32:51"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是 default 助手。你說了：你好，請介紹一下你自己。我會認真回答你的問題。",
+        "timestamp": "2025-06-19 20:32:51",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:34:07"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:34:07",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:35:21"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一個智能助手，專門設計來幫助解答問題、提供資訊、和執行各種任務，以便於為使用者提供便利和支援。無論你需要搜索資料、學習新知識還是處理日常事務，我都在這裡幫助你。希望能夠成為你可靠的助手！如有任何問題，隨時向我提出。",
+        "timestamp": "2025-06-19 20:35:21",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:39:18"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！我是一個由人工智能驅動的虛擬助手，專設計來協助用戶解答問題、提供資訊、完成任務，以及進行各種互動。我可以幫助你查找資料、學習新知識、管理日程，以及執行各類指令。我的目的是為了讓你的生活和工作更加便捷和高效。如果有任何需要，請隨時告訴我！",
+        "timestamp": "2025-06-19 20:39:18",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:40:45"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:40:45",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:43:14"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:43:14",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:50:05"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:50:05",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:51:57"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:51:57",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:58:08"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:58:08",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 20:58:45"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 20:58:45",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:24:16"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:24:16",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:26:04"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:26:04",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:27:36"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:27:36",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:28:00"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:28:00",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:28:31"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:28:31",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:34:05"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:34:05",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:36:05"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:36:05",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 21:36:44"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 21:36:44",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好 ，請介紹一下你自己",
+        "timestamp": "2025-06-19 22:27:55"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 22:27:55",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，請介紹一下你自己",
+        "timestamp": "2025-06-19 22:30:06"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-19 22:30:06",
+        "web_search": false
+      }
+    ],
+    "total_tokens": 2072
+  },
+  "test_room_123": {
+    "created_at": "2025-06-19 19:03:19",
+    "user_role": "default",
+    "title": "新對話 2025-06-19 19:03",
+    "messages": [],
+    "total_tokens": 0
+  },
+  "ffa4e98c-40db-486d-b804-75f0a06d9df9": {
+    "created_at": "2025-06-19 22:36:22",
+    "user_role": "default",
+    "title": "新對話 2025-06-19 22:36",
+    "messages": [],
+    "total_tokens": 0
+  },
+  "test_room": {
+    "created_at": "2025-06-20 23:05:29",
+    "user_role": "default",
+    "title": "新對話 2025-06-20 23:05",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你好，這是一個測試消息",
+        "timestamp": "2025-06-20 23:05:52"
+      },
+      {
+        "role": "assistant",
+        "content": "這是來自 default 的回應：當前提問：你好，這是一個測試消息\n\n過去提起：\n用戶：測試消息",
+        "timestamp": "2025-06-20 23:05:52",
+        "web_search": false
+      },
+      {
+        "role": "user",
+        "content": "你好，這是一個測試消息",
+        "timestamp": "2025-06-20 23:06:02"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "timestamp": "2025-06-20 23:06:02",
+        "web_search": false
+      }
+    ],
+    "total_tokens": 177
+  }
+}

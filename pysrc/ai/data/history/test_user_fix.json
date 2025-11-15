@@ -1,0 +1,32 @@
+{
+  "room_id": "test_room_fix",
+  "messages": [
+    {
+      "timestamp": "2025-06-21T13:11:16.937895",
+      "role": "user",
+      "content": "這是一個測試消息",
+      "tags": [
+        "測試",
+        "測試消息"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_fix_0_1750482697",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "測試消息"
+          ],
+          "summary": "這是一個用於測試的消息。"
+        },
+        "analyzed_at": "2025-06-21T13:11:37.181234"
+      }
+    }
+  ]
+}

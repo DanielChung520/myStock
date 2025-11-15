@@ -1,0 +1,101 @@
+{
+    "semantic_filter": {
+      "enabled": true,
+      "log_filtered": true,
+      "cache_filtered_results": true,
+      "patterns": {
+        "greetings": {
+          "description": "問候類輸入",
+          "enabled": true,
+          "patterns": [
+            "^(你好|早上好|晚上好|下午好|早安|晚安|午安)$",
+            "^(hi|hello|good\\s+(morning|afternoon|evening))$",
+            "^(在嗎|在線嗎|有人嗎|有人嗎\\?)$",
+            "^(哈囉|嗨|喂)$",
+            "^(您好|您好嗎|你好嗎)$"
+          ],
+          "tag": "問候",
+          "sentiment": "neutral"
+        },
+        "confirmations": {
+          "description": "確認類輸入",
+          "enabled": true,
+          "patterns": [
+            "^(好的|嗯|知道了|明白|收到|了解|ok|okay|沒問題)$",
+            "^(謝謝|感謝|thx|thanks|thank\\s+you)$",
+            "^(是的|對|沒錯|正確|對的)$",
+            "^(不是|不對|錯誤|錯了|no)$",
+            "^(可以|行|沒問題|沒關係)$",
+            "^(不用謝|不客氣|應該的)$"
+          ],
+          "tag": "確認",
+          "sentiment": "neutral"
+        },
+        "meaningless": {
+          "description": "無意義輸入",
+          "enabled": true,
+          "patterns": [
+            "^[。\\s]{3,}$",
+            "^[?？]{2,}$",
+            "^[!！]{2,}$",
+            "^[。\\s!！?？]{1,5}$",
+            "^(哈哈|呵呵|嘿嘿|嘻嘻|😊|😄|😂|🤣|��|��)$",
+            "^(嗯嗯|哦哦|啊啊|呃呃)$"
+          ],
+          "tag": "無意義",
+          "sentiment": "neutral"
+        },
+        "system": {
+          "description": "系統操作類",
+          "enabled": true,
+          "patterns": [
+            "^(重試|重新開始|重新載入|刷新)$",
+            "^(返回|上一頁|後退|back)$",
+            "^(繼續|下一步|next|continue)$",
+            "^(取消|退出|exit|cancel)$",
+            "^(清除|清空|clear)$",
+            "^(保存|儲存|save)$"
+          ],
+          "tag": "系統操作",
+          "sentiment": "neutral"
+        },
+        "too_short": {
+          "description": "內容過短",
+          "enabled": true,
+          "patterns": [
+            "^.{1,2}$"
+          ],
+          "tag": "內容過短",
+          "sentiment": "neutral"
+        },
+        "symbols_only": {
+          "description": "純符號或數字",
+          "enabled": true,
+          "patterns": [],
+          "tag": "符號",
+          "sentiment": "neutral",
+          "custom_check": "symbols_only"
+        },
+        "repeated_chars": {
+          "description": "重複字符",
+          "enabled": true,
+          "patterns": [],
+          "tag": "重複字符",
+          "sentiment": "neutral",
+          "custom_check": "repeated_chars"
+        }
+      },
+      "custom_checks": {
+        "symbols_only": {
+          "description": "檢查是否為純數字或純符號",
+          "enabled": true
+        },
+        "repeated_chars": {
+          "description": "檢查是否為重複字符",
+          "enabled": true,
+          "min_unique_chars": 3,
+          "min_length": 4
+        }
+      }
+    }
+  }

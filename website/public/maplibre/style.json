@@ -1,0 +1,38 @@
+{
+  "version": 8,
+  "name": "Basic",
+  "sources": {
+    "osm": {
+      "type": "raster",
+      "tiles": [
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "id": "osm",
+      "type": "raster",
+      "source": "osm"
+    }
+  ],
+  "center": [116.46, 39.92],
+  "zoom": 3,
+  "bearing": 0,
+  "pitch": 0,
+  "fog": {
+    "range": [0.8, 8],
+    "color": "#ffffff",
+    "high-color": "#245cdf",
+    "space-color": "#000000"
+  }
+} 

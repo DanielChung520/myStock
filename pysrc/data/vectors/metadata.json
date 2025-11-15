@@ -1,0 +1,58 @@
+[
+  {
+    "name": "sdafas",
+    "version": "1.0",
+    "description": "s'd'f'sa'd'f's'da",
+    "parameters": {
+      "industry": "半導體業",
+      "stock": "",
+      "days": 365,
+      "ma_periods": [
+        8,
+        13,
+        31
+      ],
+      "mv_periods": [
+        5,
+        13,
+        21
+      ],
+      "include_kdj": true,
+      "include_macd": true,
+      "include_slope": {
+        "ma": true,
+        "mv": true
+      }
+    },
+    "timestamp": "2025-04-13T19:50:25.327232",
+    "id": 0
+  },
+  {
+    "name": "sdasdgasd",
+    "version": "1.0",
+    "description": "a's'd'fa's'd'f",
+    "parameters": {
+      "industry": "半導體業",
+      "stock": "",
+      "days": 365,
+      "ma_periods": [
+        8,
+        13,
+        31
+      ],
+      "mv_periods": [
+        5,
+        13,
+        21
+      ],
+      "include_kdj": true,
+      "include_macd": true,
+      "include_slope": {
+        "ma": true,
+        "mv": true
+      }
+    },
+    "timestamp": "2025-04-13T21:36:53.115373",
+    "id": 1
+  }
+]

@@ -1,0 +1,18 @@
+{
+    "role": "admin",
+    "user_id": "1",
+    "catalog": "",
+    "km_list": [
+      {
+      "id": "doc_20250531174627",
+      "title": "Data Lake說明_20250219",
+      "description": "Data Lake說明",
+      "category": "pdf",
+      "source_type": "pdf",
+      "original_name": "Data Lake說明_20250219.pdf",
+      "created_at": "2025-05-31T17:46:27.460952",
+        "updated_at": "2025-05-31T17:46:27.460960",
+        "status": "processing"
+      }
+    ]
+  }

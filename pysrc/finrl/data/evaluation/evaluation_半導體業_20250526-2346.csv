@@ -1,0 +1,1 @@
+model_id,type,episode,ticker,total_trades,win_rate,total_pl,sharpe_ratio,sortino_ratio,max_drawdown,volatility,avg_return,return_30d,return_90d,return_180d,return_360d,annual_return,position_pl,cash_ratio,portfolio_value,daily_return,trade_date,timestamp

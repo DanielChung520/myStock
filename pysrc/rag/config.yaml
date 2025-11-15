@@ -1,0 +1,13 @@
+document_processor:
+  chunk_size: 500
+  chunk_overlap: 50
+  embedding:
+    model_name: "BAAI/bge-large-zh"
+    device: "cpu"
+  vector_store:
+    persist_directory: "knowledge/vector_db"
+  supported_file_types:
+    - pdf
+    - txt
+    - doc
+    - docx

@@ -1,0 +1,408 @@
+{
+  "configs": [
+    {
+      "version": "v0.0.1",
+      "name": "基礎版本",
+      "description": "基於 modelEnv.py 的基礎配置",
+      "created_at": "2025-05-01",
+      "task": "",
+      "active": false,
+      "parameters": {
+        "data_settings": {
+          "stock_selection": {
+            "mode": "single",
+            "stock_symbol": "2468.TW",
+            "industry_code": ""
+          },
+          "data_frequency": "daily",
+          "backtest_ratio": 0.2,
+          "training_days": 1000,
+          "portfolio": {
+            "stocks": [
+              {
+                "weight": 33,
+                "symbol": "2321.TW",
+                "max_position": 1000000,
+                "min_position": 0
+              },
+              {
+                "weight": 33,
+                "symbol": "2330.TW",
+                "max_position": 1000000,
+                "min_position": 0
+              },
+              {
+                "weight": 34,
+                "symbol": "2464.TW",
+                "max_position": 1000000,
+                "min_position": 0
+              }
+            ],
+            "rebalance_frequency": "monthly",
+            "weight_deviation_threshold": 0.1
+          }
+        },
+        "initial_capital": {
+          "initial_cash": 1000000,
+          "commission_rate": 0.001425,
+          "slippage": 0.0001,
+          "min_trade_unit": 1000,
+          "max_position_ratio": 0.5,
+          "margin_trading": {
+            "enabled": false,
+            "margin_rate": 0.6,
+            "margin_interest_rate": 0.0088,
+            "short_selling": {
+              "enabled": false,
+              "short_margin_rate": 0.9,
+              "short_interest_rate": 0.0088
+            }
+          },
+          "stop_settings": {
+            "stop_loss": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "take_profit": {
+              "enabled": true,
+              "threshold": 0.3
+            },
+            "trailing_stop": {
+              "enabled": false,
+              "threshold": 0.03
+            }
+          },
+          "position_limits": {
+            "max_stock_weight": 0.4,
+            "min_stock_weight": 0.1,
+            "max_cash_ratio": 0.3,
+            "min_cash_ratio": 0.1
+          },
+          "risk_limits": {
+            "max_drawdown_limit": 0.2,
+            "var_limit": 0.05,
+            "position_concentration_limit": 0.5
+          }
+        },
+        "action_space": {
+          "action_type": "discrete",
+          "action_levels": 5,
+          "position_granularity": 1000,
+          "max_action_size": 5000
+        },
+        "reward_settings": {
+          "reward_type": "risk_adjusted",
+          "risk_adjustment": 0.003,
+          "trade_penalty": 0.001,
+          "max_drawdown_penalty": 0.03,
+          "components": {
+            "pnl_weight": 1.0,
+            "risk_weight": 0.8,
+            "cost_weight": 0.3,
+            "weight_deviation_weight": 0.2
+          },
+          "risk_metrics": {
+            "use_sharpe": true,
+            "use_sortino": true,
+            "use_max_drawdown": true,
+            "use_volatility": true
+          }
+        },
+        "training_parameters": {
+          "algorithm": "DQN",
+          "episodes": 1000,
+          "learning_rate": 0.0003,
+          "discount_factor": 0.99,
+          "batch_size": 64,
+          "memory_size": 100000,
+          "target_update": 1000,
+          "exploration_rate": 1.0,
+          "min_exploration_rate": 0.1,
+          "model_architecture": {
+            "num_layers": 3,
+            "neurons_per_layer": [256, 128, 64],
+            "activation": "relu",
+            "dropout_rate": 0.2
+          },
+          "early_stopping": {
+            "enabled": true,
+            "patience": 10,
+            "min_delta": 0.001
+          },
+          "reward_scale": 1.0,
+          "reward_clip": 10.0,
+          "gamma": 0.9,
+          "epsilon_decay": 0.99
+        }
+      }
+    },
+    {
+      "version": "v0.0.2",
+      "name": "2317測試",
+      "description": "測試a'a'a",
+      "created_at": "2025-05-01",
+      "task": "",
+      "active": true,
+      "parameters": {
+        "data_settings": {
+          "stock_selection": {
+            "mode": "single",
+            "stock_symbol": "",
+            "industry_code": ""
+          },
+          "data_frequency": "daily",
+          "backtest_ratio": 0.2,
+          "training_days": 1000,
+          "portfolio": {
+            "stocks": [
+              {
+                "symbol": "6231.TW",
+                "weight": 50,
+                "max_position": 1000000,
+                "min_position": 0
+              },
+              {
+                "symbol": "6805.TWO",
+                "weight": 50,
+                "max_position": 1000000,
+                "min_position": 0
+              }
+            ],
+            "rebalance_frequency": "weekly",
+            "weight_deviation_threshold": 0.5
+          }
+        },
+        "initial_capital": {
+          "initial_cash": 2000000,
+          "commission_rate": 0.001425,
+          "slippage": 0.0001,
+          "min_trade_unit": 1000,
+          "max_position_ratio": 0.5,
+          "margin_trading": {
+            "enabled": false,
+            "margin_rate": 0.6,
+            "margin_interest_rate": 0.0088,
+            "short_selling": {
+              "enabled": false,
+              "short_margin_rate": 0.9,
+              "short_interest_rate": 0.0088
+            }
+          },
+          "stop_settings": {
+            "stop_loss": {
+              "enabled": true,
+              "threshold": 0.03
+            },
+            "take_profit": {
+              "enabled": true,
+              "threshold": 0.2
+            },
+            "trailing_stop": {
+              "enabled": true,
+              "threshold": 0.03
+            }
+          },
+          "position_limits": {
+            "max_stock_weight": 0.7,
+            "min_stock_weight": 0.1,
+            "max_cash_ratio": 0.2,
+            "min_cash_ratio": 0.1
+          },
+          "risk_limits": {
+            "max_drawdown_limit": 0.15,
+            "var_limit": 0.03,
+            "position_concentration_limit": 0.3
+          }
+        },
+        "action_space": {
+          "action_type": "discrete",
+          "action_levels": 5,
+          "position_granularity": 1000,
+          "max_action_size": 5000
+        },
+        "reward_settings": {
+          "reward_type": "risk_adjusted",
+          "risk_adjustment": 0.003,
+          "trade_penalty": 0.01,
+          "max_drawdown_penalty": 0.03,
+          "components": {
+            "pnl_weight": 1.0,
+            "risk_weight": 0.8,
+            "cost_weight": 0.5,
+            "weight_deviation_weight": 0.2
+          },
+          "risk_metrics": {
+            "use_sharpe": true,
+            "use_sortino": true,
+            "use_max_drawdown": true,
+            "use_volatility": true
+          }
+        },
+        "training_parameters": {
+          "algorithm": "DQN",
+          "episodes": 300,
+          "learning_rate": 0.0001,
+          "discount_factor": 0.99,
+          "batch_size": 128,
+          "memory_size": 110000,
+          "target_update": 500,
+          "exploration_rate": 1,
+          "min_exploration_rate": 0.15,
+          "model_architecture": {
+            "num_layers": 3,
+            "neurons_per_layer": [512, 256, 128],
+            "activation": "relu",
+            "dropout_rate": 0.3
+          },
+          "early_stopping": {
+            "enabled": true,
+            "patience": 10,
+            "min_delta": 0.001
+          },
+          "reward_scale": 1.0,
+          "reward_clip": 10.0,
+          "gamma": 0.9,
+          "epsilon_decay": 0.99
+        }
+      }
+    },
+    {
+      "version": "v0.0.3",
+      "name": "2317測試 -3",
+      "description": "從 v0.0.2 複製的配置",
+      "created_at": "2025-05-01",
+      "active": false,
+      "parameters": {
+        "data_settings": {
+          "stock_selection": {
+            "mode": "single",
+            "stock_symbol": "",
+            "industry_code": ""
+          },
+          "data_frequency": "daily",
+          "backtest_ratio": 0.2,
+          "training_days": 1000,
+          "portfolio": {
+            "stocks": [
+              {
+                "symbol": "2321.TW",
+                "weight": 33,
+                "max_position": 1000000,
+                "min_position": 0
+              },
+              {
+                "symbol": "2330.TW",
+                "weight": 33,
+                "max_position": 1000000,
+                "min_position": 0
+              },
+              {
+                "symbol": "1101.TW",
+                "weight": 34,
+                "max_position": 1000000,
+                "min_position": 0
+              }
+            ],
+            "rebalance_frequency": "monthly",
+            "weight_deviation_threshold": 0.1
+          }
+        },
+        "initial_capital": {
+          "initial_cash": 1000000,
+          "commission_rate": 0.001425,
+          "slippage": 0.0001,
+          "min_trade_unit": 1000,
+          "max_position_ratio": 0.5,
+          "margin_trading": {
+            "enabled": false,
+            "margin_rate": 0.6,
+            "margin_interest_rate": 0.0088,
+            "short_selling": {
+              "enabled": false,
+              "short_margin_rate": 0.9,
+              "short_interest_rate": 0.0088
+            }
+          },
+          "stop_settings": {
+            "stop_loss": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "take_profit": {
+              "enabled": true,
+              "threshold": 0.3
+            },
+            "trailing_stop": {
+              "enabled": false,
+              "threshold": 0.03
+            }
+          },
+          "position_limits": {
+            "max_stock_weight": 0.4,
+            "min_stock_weight": 0.1,
+            "max_cash_ratio": 0.3,
+            "min_cash_ratio": 0.1
+          },
+          "risk_limits": {
+            "max_drawdown_limit": 0.2,
+            "var_limit": 0.05,
+            "position_concentration_limit": 0.5
+          }
+        },
+        "action_space": {
+          "action_type": "discrete",
+          "action_levels": 5,
+          "position_granularity": 1000,
+          "max_action_size": 5000
+        },
+        "reward_settings": {
+          "reward_type": "risk_adjusted",
+          "risk_adjustment": 0.001,
+          "trade_penalty": 0.001,
+          "max_drawdown_penalty": 0.03,
+          "components": {
+            "pnl_weight": 1.0,
+            "risk_weight": 0.5,
+            "cost_weight": 0.3,
+            "weight_deviation_weight": 0.2
+          },
+          "risk_metrics": {
+            "use_sharpe": true,
+            "use_sortino": true,
+            "use_max_drawdown": true,
+            "use_volatility": true
+          }
+        },
+        "training_parameters": {
+          "algorithm": "DQN",
+          "episodes": 1000,
+          "learning_rate": 0.0003,
+          "discount_factor": 0.99,
+          "batch_size": 64,
+          "memory_size": 100000,
+          "target_update": 1000,
+          "exploration_rate": 1,
+          "min_exploration_rate": 0.1,
+          "model_architecture": {
+            "num_layers": 3,
+            "neurons_per_layer": [256, 128, 64],
+            "activation": "relu",
+            "dropout_rate": 0.2
+          },
+          "early_stopping": {
+            "enabled": true,
+            "patience": 10,
+            "min_delta": 0.001
+          },
+          "reward_scale": 1.0,
+          "reward_clip": 10.0,
+          "gamma": 0.9,
+          "epsilon_decay": 0.99
+        }
+      },
+      "task": ""
+    }
+  ],
+  "config_history": [],
+  "last_updated": "2025-05-02"
+}

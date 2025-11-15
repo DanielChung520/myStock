@@ -1,0 +1,105 @@
+.org-chart-container {
+  position: relative;
+  min-height: 100px;
+  padding: 10px 0;
+}
+
+/* 確保所有元素都正確顯示 */
+.org-chart-container * {
+  box-sizing: border-box;
+}
+
+/* 修改連接線容器的樣式 */
+.org-chart-container ul {
+  padding-top: 20px;
+  position: relative;
+  transition: all 0.5s;
+  list-style-type: none;
+  text-align: center;
+  margin: 0;
+}
+
+/* 修改節點容器的樣式 */
+.org-chart-container li {
+  float: left;
+  text-align: center;
+  list-style-type: none;
+  position: relative;
+  padding: 12px 5px 8px 5px;
+}
+
+/* 修改水平連接線 */
+.org-chart-container li::before,
+.org-chart-container li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 20px;
+  border-top: 2px solid var(--joy-palette-divider);
+}
+
+.org-chart-container li::after {
+  right: auto;
+  left: 50%;
+  border-left: 2px solid var(--joy-palette-divider);
+}
+
+/* 修改垂直連接線 */
+.org-chart-container ul ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 2px solid var(--joy-palette-divider);
+  width: 0;
+  height: 20px;
+}
+
+/* 修改最後一個子節點的連接線 */
+.org-chart-container li:last-child::before {
+  border-right: 2px solid var(--joy-palette-divider);
+  border-radius: 0 5px 0 0;
+}
+
+/* 修改第一個子節點的連接線 */
+.org-chart-container li:first-child::before {
+  border-radius: 5px 0 0 0;
+}
+
+/* 移除單個子節點的連接線 */
+.org-chart-container li:only-child {
+  padding-top: 0;
+}
+
+.org-chart-container li:only-child::before,
+.org-chart-container li:only-child::after {
+  display: none;
+}
+
+/* 深色模式適配 */
+[data-joy-color-scheme="dark"] .org-chart-container li::before,
+[data-joy-color-scheme="dark"] .org-chart-container li::after,
+[data-joy-color-scheme="dark"] .org-chart-container ul ul::before {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 添加連接線過渡效果 */
+.org-chart-container li::before,
+.org-chart-container li::after,
+.org-chart-container ul ul::before {
+  transition: all 0.3s ease-out;
+}
+
+/* 確保連接點對齊 */
+.org-chart-container .rst__lineBlock {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 優化節點間距 */
+.org-chart-container .rst__node {
+  margin: 0 20px;
+}

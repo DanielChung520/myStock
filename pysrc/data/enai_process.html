@@ -1,0 +1,71 @@
+<div class="mermaid">
+    graph TD
+      subgraph Green Energy System
+        A[Waste Disposal & TEG Cabinet] -->|heat| B[Computing & Cooling System Cabinet]
+        B -->|Green Power| A
+      end
+    
+      subgraph EKD-Base
+        KB[Knowledge Base]
+        ERP[ERP Database]
+        VAI[Data Vector AI Engine]
+        VE[Experience Vector DB]
+        KB --> VAI
+        ERP --> VAI
+        VAI --> VE
+      end
+    
+      VE --> RAG
+      VAI --> RAG
+    
+      RAG --> ICM[Intelligent Context Mgmt]
+      ICM -->|HR/Fin/Other Roles| AIAsst[Enterprise AI Role Assistant]
+    
+      AIAsst --> AI[AI Agent]
+      AI --> R1[Generate Reports]
+      AI --> R2[Place Orders]
+      AI --> R3[Send Message / Mail]
+    
+      AIAsst --> MCP[ERP Module MCP Server]
+      AIAsst --> OUT[Outsource MCP Server]
+    
+      subgraph Memory Abstraction
+        ICM -->|Long-Term Memory Abstraction| VE
+      end
+    </div>
+    <div class="mermaid">
+        graph TD
+          subgraph Green Energy System
+            A[Waste Disposal & TEG Cabinet] -->|heat| B[Computing & Cooling System Cabinet]
+            B -->|Green Power| A
+          end
+        
+          subgraph EKD-Base
+            KB[Knowledge Base]
+            ERP[ERP Database]
+            VAI[Data Vector AI Engine]
+            VE[Experience Vector DB]
+            KB --> VAI
+            ERP --> VAI
+            VAI --> VE
+          end
+        
+          VE --> RAG
+          VAI --> RAG
+        
+          RAG --> ICM[Intelligent Context Mgmt]
+          ICM -->|HR/Fin/Other Roles| AIAsst[Enterprise AI Role Assistant]
+        
+          AIAsst --> AI[AI Agent]
+          AI --> R1[Generate Reports]
+          AI --> R2[Place Orders]
+          AI --> R3[Send Message / Mail]
+        
+          AIAsst --> MCP[ERP Module MCP Server]
+          AIAsst --> OUT[Outsource MCP Server]
+        
+          subgraph Memory Abstraction
+            ICM -->|Long-Term Memory Abstraction| VE
+          end
+        </div>
+            

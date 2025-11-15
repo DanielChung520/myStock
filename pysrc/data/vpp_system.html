@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPP系統架構圖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+        }
+        
+        .layer {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .layer-5 { border-left-color: #e74c3c; background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%); }
+        .layer-4 { border-left-color: #f39c12; background: linear-gradient(135deg, #fffaf0 0%, #ffeaa7 100%); }
+        .layer-3 { border-left-color: #27ae60; background: linear-gradient(135deg, #f0fff4 0%, #d5f4e6 100%); }
+        .layer-2 { border-left-color: #3498db; background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%); }
+        .layer-1 { border-left-color: #9b59b6; background: linear-gradient(135deg, #faf5ff 0%, #f3e5f5 100%); }
+        
+        .layer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .layer-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+        
+        .layer-5 .layer-number { background: #e74c3c; }
+        .layer-4 .layer-number { background: #f39c12; }
+        .layer-3 .layer-number { background: #27ae60; }
+        .layer-2 .layer-number { background: #3498db; }
+        .layer-1 .layer-number { background: #9b59b6; }
+        
+        .layer-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        .layer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .layer-description {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .layer-components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .component {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .component:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .component-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .component-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .component-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .flow-arrow {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #bdc3c7;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .ai-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 3px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-highlight::before {
+            content: '🧠 AI核心';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .features {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .metrics {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #34495e;
+        }
+        
+        .metrics strong {
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .layer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .layer-components {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">虛擬電廠（VPP）與能源聚合商系統架構</h1>
+        
+        <div class="architecture">
+            <!-- Layer 5: 客戶管理與介面層 -->
+            <div class="layer layer-5">
+                <div class="layer-header">
+                    <div class="layer-number">5</div>
+                    <div class="layer-title">客戶管理與介面層（MIS / Dashboard）</div>
+                </div>
+                <div class="layer-content">
+                    <div class="layer-description">
+                        <h4>主要功能</h4>
+                        <p>為聚合商及終端客戶提供直觀、可視化的操作介面和管理工具</p>
+                        <div class="metrics">
+                            <strong>核心能力：</strong> 實時監控、績效分析、合約管理、財務結算
+                        </div>
+                    </div>
+                    <div class="layer-components">
+                        <div class="component">
+                            <div class="component-icon">📊</div>
+                            <div class="component-name">KPI儀表板</div>
+                            <div class="component-desc">資源使用率、調度成功率、收益分析</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📈</div>
+                            <div class="component-name">報表與計費</div>
+                            <div class="component-desc">營運報表、財務結算、計費明細</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📋</div>
+                            <div class="component-name">合約管理</div>
+                            <div class="component-desc">台電合約、用戶合約、履約狀態</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🚨</div>
+                            <div class="component-name">績效監控</div>
+                            <div class="component-desc">歷史分析、異常警報、風控</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🤖</div>
+                            <div class="component-name">RAG/KM-AI</div>
+                            <div class="component-desc">本地部署、數據洞察、決策支援</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flow-arrow">⬇</div>
+            </div>
+
+            <!-- Layer 4: 台電電力交易平台 API 接口層 -->
+            <div class="layer layer-4">
+                <div class="layer-header">
+                    <div class="layer-number">4</div>
+                    <div class="layer-title">台電電力交易平台（TEP）API 接口層</div>
+                </div>
+                <div class="layer-content">
+                    <div class="layer-description">
+                        <h4>主要功能</h4>
+                        <p>負責與台電電力交易平台的系統介接，確保數據與指令的無縫交換</p>
+                        <div class="metrics">
+                            <strong>關鍵特性：</strong> 自動競標、即時通訊、合規管理
+                        </div>
+                    </div>
+                    <div class="layer-components">
+                        <div class="component">
+                            <div class="component-icon">⚡</div>
+                            <div class="component-name">台電TEP平台</div>
+                            <div class="component-desc">電力交易平台介接</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📤</div>
+                            <div class="component-name">競標上傳</div>
+                            <div class="component-desc">自動報價提交</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📥</div>
+                            <div class="component-name">價格接收</div>
+                            <div class="component-desc">即時價格與調度指令</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📜</div>
+                            <div class="component-name">資格管理</div>
+                            <div class="component-desc">交易資格、保證金管理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flow-arrow">⬇</div>
+            </div>
+
+            <!-- Layer 3: AI 智慧核心層 -->
+            <div class="layer layer-3 ai-highlight">
+                <div class="layer-header">
+                    <div class="layer-number">3</div>
+                    <div class="layer-title">AI 智慧核心層（中央大腦）</div>
+                </div>
+                <div class="layer-content">
+                    <div class="layer-description">
+                        <h4>核心智慧引擎</h4>
+                        <p>運用機器學習、深度學習和強化學習，進行複雜決策與優化</p>
+                        <div class="features">
+                            <span class="feature-tag">LSTM/Transformer</span>
+                            <span class="feature-tag">強化學習</span>
+                            <span class="feature-tag">持續學習</span>
+                        </div>
+                        <div class="metrics" style="color: white; margin-top: 10px;">
+                            <strong>預測精度：</strong> 光伏/風電 RMSE <5%，負載預測 >90%，電價預測 70-80%
+                        </div>
+                    </div>
+                    <div class="layer-components">
+                        <div class="component">
+                            <div class="component-icon">🔮</div>
+                            <div class="component-name">預測子模組</div>
+                            <div class="component-desc">光伏/風電/負載/電價預測</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">⚡</div>
+                            <div class="component-name">最佳化子模組</div>
+                            <div class="component-desc">強化學習調度優化</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">💰</div>
+                            <div class="component-name">智慧投標</div>
+                            <div class="component-desc">自動競價策略優化</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🎯</div>
+                            <div class="component-name">調度分配</div>
+                            <div class="component-desc">資源精準調度分配</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📚</div>
+                            <div class="component-name">持續學習</div>
+                            <div class="component-desc">線上學習模型優化</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flow-arrow">⬇</div>
+            </div>
+
+            <!-- Layer 2: EMS/BEMS 調度控制層 -->
+            <div class="layer layer-2">
+                <div class="layer-header">
+                    <div class="layer-number">2</div>
+                    <div class="layer-title">能源管理系統（EMS）/ 建築能源管理系統（BEMS）調度控制層</div>
+                </div>
+                <div class="layer-content">
+                    <div class="layer-description">
+                        <h4>中間樞紐</h4>
+                        <p>連接底層DER資源與上層AI模組，實現精準指令傳達與狀態回報</p>
+                        <div class="metrics">
+                            <strong>響應時間：</strong> 秒級反應，支援台電調頻備轉服務
+                        </div>
+                    </div>
+                    <div class="layer-components">
+                        <div class="component">
+                            <div class="component-icon">🎛️</div>
+                            <div class="component-name">EMS系統</div>
+                            <div class="component-desc">能源管理系統</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🏢</div>
+                            <div class="component-name">BEMS系統</div>
+                            <div class="component-desc">建築能源管理</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">⚡</div>
+                            <div class="component-name">低延時控制</div>
+                            <div class="component-desc">秒級響應調度</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🔄</div>
+                            <div class="component-name">指令執行</div>
+                            <div class="component-desc">精準指令傳達</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🌐</div>
+                            <div class="component-name">微電網整合</div>
+                            <div class="component-desc">智慧配電網管理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flow-arrow">⬇</div>
+            </div>
+
+            <!-- Layer 1: 分散式能源與IoT通訊層 -->
+            <div class="layer layer-1">
+                <div class="layer-header">
+                    <div class="layer-number">1</div>
+                    <div class="layer-title">分散式能源（DER）與物聯網（IoT）通訊層</div>
+                </div>
+                <div class="layer-content">
+                    <div class="layer-description">
+                        <h4>物理基礎層</h4>
+                        <p>系統物理基礎，負責所有分散式能源設備的數據採集和指令執行</p>
+                        <div class="metrics">
+                            <strong>通訊技術：</strong> IoT、4G/5G網絡、資安防護
+                        </div>
+                    </div>
+                    <div class="layer-components">
+                        <div class="component">
+                            <div class="component-icon">☀️</div>
+                            <div class="component-name">光伏案場</div>
+                            <div class="component-desc">太陽能發電系統</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">💨</div>
+                            <div class="component-name">風電設備</div>
+                            <div class="component-desc">風力發電機組</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🔋</div>
+                            <div class="component-name">儲能系統</div>
+                            <div class="component-desc">迪駒代理儲能設備</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🚗</div>
+                            <div class="component-name">EV充電樁</div>
+                            <div class="component-desc">電動車充電設施</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🏠</div>
+                            <div class="component-name">智慧負載</div>
+                            <div class="component-desc">可調控用電設備</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📊</div>
+                            <div class="component-name">智慧電表</div>
+                            <div class="component-desc">AMI計量系統</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📡</div>
+                            <div class="component-name">IoT通訊</div>
+                            <div class="component-desc">4G/5G網絡通訊</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🛡️</div>
+                            <div class="component-name">資安防護</div>
+                            <div class="component-desc">網路安全防護</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加交互效果
+        document.querySelectorAll('.component').forEach(component => {
+            component.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) rotate(2deg)';
+            });
+            
+            component.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // 滾動動畫效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.layer').forEach(layer => {
+            layer.style.opacity = '0';
+            layer.style.transform = 'translateY(30px)';
+            layer.style.transition = 'all 0.6s ease';
+            observer.observe(layer);
+        });
+    </script>
+</body>
+</html>

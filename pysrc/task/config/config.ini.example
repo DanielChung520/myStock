@@ -1,0 +1,65 @@
+[service]
+# 服務端口配置
+api_port = 5001                    # API 服務端口 (1024-65535)
+flower_port = 5555                 # Flower 監控端口 (1024-65535)
+
+[redis]
+# Redis 配置
+host = localhost                   # Redis 主機地址
+port = 6379                        # Redis 端口
+db = 0                             # Redis 數據庫編號 (0-15)
+password =                         # Redis 密碼 (可選)
+ssl = false                        # 是否使用 SSL 連接
+
+[celery]
+# Celery 配置
+concurrency = 4                    # Worker 並發數 (1-32)
+queue = default                    # 任務隊列名稱
+hostname = worker@%h               # Worker 主機名格式
+prefetch_multiplier = 4            # 預取倍數
+task_acks_late = false             # 是否延遲確認任務
+worker_max_tasks_per_child = 1000  # 每個 Worker 最大任務數
+
+[logging]
+# 日誌配置
+level = info                       # 日誌級別 (debug, info, warning, error)
+api_log_file = api.log             # API 服務日誌文件
+worker_log_file = worker.log       # Worker 日誌文件
+beat_log_file = beat.log           # Beat 調度器日誌文件
+flower_log_file = flower.log       # Flower 監控日誌文件
+max_bytes = 10485760               # 日誌文件最大大小 (10MB)
+backup_count = 5                   # 保留的備份文件數量
+
+[system]
+# 系統配置
+pid_file = task_pids.txt           # 進程 ID 文件
+startup_delay = 3                  # 服務啟動延遲 (秒)
+final_delay = 5                    # 服務停止延遲 (秒)
+max_retries = 3                    # 最大重試次數
+retry_delay = 5                    # 重試延遲 (秒)
+
+# ===== 使用說明 =====
+# 1. 複製此文件為 config.ini
+#    cp config.ini.example config/config.ini
+#
+# 2. 根據需要修改配置值
+#    vim config/config.ini
+#
+# 3. 啟動服務
+#    ./start_task
+#
+# 4. 檢查配置是否生效
+#    ./check_task
+#
+# ===== 常見配置修改 =====
+# 修改端口: 修改 [service] 區塊中的 api_port 和 flower_port
+# 修改 Redis: 修改 [redis] 區塊中的 host, port, db
+# 修改並發數: 修改 [celery] 區塊中的 concurrency
+# 修改日誌級別: 修改 [logging] 區塊中的 level
+#
+# ===== 環境變量覆蓋 =====
+# 系統支持通過環境變量覆蓋配置：
+# export API_PORT=8080
+# export CELERY_CONCURRENCY=8
+# export LOG_LEVEL=debug
+# ./restart_task 

@@ -1,0 +1,204 @@
+#!/bin/bash
+# Task 服務幫助指令檔
+# 使用方法: ./help
+
+echo "=== Task 服務管理指令 ==="
+echo ""
+echo "📋 可用指令："
+echo "  ./start_task     - 啟動 Task 服務"
+echo "  ./stop_task      - 停止 Task 服務"
+echo "  ./restart_task   - 重啟 Task 服務"
+echo "  ./check_task     - 檢查服務狀態"
+echo "  ./help           - 顯示此幫助信息"
+echo ""
+echo "📁 目錄結構："
+echo "  config/          - 配置文件"
+echo "  core/            - 核心 Python 程式"
+echo "  docs/            - 說明文件"
+echo "  logs/            - 日誌文件"
+echo "  scripts/         - Shell 腳本"
+echo "  tasks/           - Celery 任務"
+echo "  tests/           - 測試文件"
+echo ""
+echo "⚙️  配置說明："
+echo "  - 編輯 config/config.ini 修改服務配置"
+echo "  - 或編輯 scripts/restart_with_config.sh 開頭變量"
+echo ""
+echo "🔍 常用操作："
+echo "  1. 修改配置: vim config/config.ini"
+echo "  2. 啟動服務: ./start_task"
+echo "  3. 檢查狀態: ./check_task"
+echo "  4. 停止服務: ./stop_task"
+echo "  5. 重啟服務: ./restart_task"
+echo ""
+echo "📖 詳細說明："
+echo "  - 查看 docs/README_CONFIG.md 了解配置詳情"
+echo "  - 查看 docs/README.md 了解系統架構"
+echo ""
+
+# Task 服務系統 - 快速幫助
+
+## 🚀 快速開始
+
+```bash
+# 1. 啟動服務
+./start_task
+
+# 2. 檢查狀態
+./check_task
+
+# 3. 停止服務
+./stop_task
+
+# 4. 重啟服務
+./restart_task
+```
+
+## 📁 目錄結構
+
+```
+pysrc/task/
+├── start_task            # 啟動服務
+├── stop_task             # 停止服務
+├── restart_task          # 重啟服務
+├── check_task            # 檢查狀態
+├── help                  # 本幫助文件
+├── install.sh            # 安裝腳本
+├── config/               # 配置文件
+│   ├── config.ini        # 主配置
+│   ├── config.ini.example # 配置範例
+│   └── requirements.txt  # 依賴
+├── core/                 # 核心程式
+├── scripts/              # Shell 腳本
+├── tasks/                # Celery 任務
+├── logs/                 # 日誌文件
+└── docs/                 # 說明文件
+```
+
+## ⚙️ 配置修改
+
+### 修改端口
+```bash
+vim config/config.ini
+# 修改 [service] 區塊中的 api_port 和 flower_port
+```
+
+### 修改 Redis
+```bash
+vim config/config.ini
+# 修改 [redis] 區塊中的 host, port, db
+```
+
+### 修改 Celery
+```bash
+vim config/config.ini
+# 修改 [celery] 區塊中的 concurrency, queue
+```
+
+## 📊 監控界面
+
+- **API 服務**: http://localhost:5001
+- **Flower 監控**: http://localhost:5555
+
+## 📝 日誌查看
+
+```bash
+# API 服務日誌
+tail -f logs/api.log
+
+# Worker 日誌
+tail -f logs/worker.log
+
+# Beat 調度器日誌
+tail -f logs/beat.log
+
+# Flower 監控日誌
+tail -f logs/flower.log
+```
+
+## 🔧 故障排除
+
+### 服務啟動失敗
+```bash
+# 檢查 Redis
+redis-cli ping
+
+# 檢查虛擬環境
+echo $VIRTUAL_ENV
+
+# 查看詳細日誌
+tail -f logs/api.log
+```
+
+### 任務執行失敗
+```bash
+# 檢查 Worker 狀態
+./check_task
+
+# 查看 Worker 日誌
+tail -f logs/worker.log
+```
+
+## 📚 詳細說明
+
+- **主要說明**: `docs/README.md`
+- **配置說明**: `docs/README_CONFIG.md`
+- **開發指南**: `docs/DEVELOPMENT_GUIDE.md`
+- **集成範例**: `docs/INTEGRATION_EXAMPLE.md`
+- **快速參考**: `docs/QUICK_REFERENCE.md`
+
+## 🛠️ 開發相關
+
+### 快速安裝
+```bash
+# 運行安裝腳本
+./install.sh
+```
+
+### 開發引用
+```python
+# 在其他模組中引用 Task 系統
+import sys
+import os
+task_path = os.path.join(os.path.dirname(__file__), '..', 'task')
+if task_path not in sys.path:
+    sys.path.append(task_path)
+
+from task.core.task_manager import task_manager
+result = task_manager.submit_chat_task(user_id="user123", ...)
+```
+
+### 擴展任務
+1. 在 `tasks/` 目錄下創建新任務文件
+2. 在 `core/celery_app_simple.py` 中註冊任務
+3. 在 `core/task_manager.py` 中添加提交方法
+4. 在 `core/api_server.py` 中添加 API 端點
+
+詳細說明請參考 `docs/DEVELOPMENT_GUIDE.md`
+
+## 🆘 常見問題
+
+Q: 如何修改服務端口？
+A: 編輯 `config/config.ini` 中的 `api_port` 和 `flower_port`
+
+Q: 如何增加 Worker 並發數？
+A: 編輯 `config/config.ini` 中的 `celery_concurrency`
+
+Q: 如何查看任務執行狀態？
+A: 訪問 http://localhost:5555 或使用 `./check_task`
+
+Q: 如何重啟服務？
+A: 使用 `./restart_task` 或先 `./stop_task` 再 `./start_task`
+
+Q: 如何在開發中引用 Task 系統？
+A: 參考 `docs/DEVELOPMENT_GUIDE.md` 和 `docs/INTEGRATION_EXAMPLE.md`
+
+Q: 如何擴展新的任務類型？
+A: 參考 `docs/DEVELOPMENT_GUIDE.md` 中的擴展指南
+
+Q: 有快速參考嗎？
+A: 是的，參考 `docs/QUICK_REFERENCE.md` 獲取快速開發指南
+
+## 📞 聯繫方式
+
+如有問題，請查看 `docs/` 目錄下的詳細說明文件。 

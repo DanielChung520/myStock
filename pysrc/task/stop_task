@@ -1,0 +1,27 @@
+#!/bin/bash
+# Task 服務停止指令檔
+# 使用方法: ./stop_task
+
+# 獲取腳本所在目錄
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 自動尋找 stop_task.sh
+STOP_SCRIPT=""
+if [ -f "$SCRIPT_DIR/scripts/stop_task.sh" ]; then
+    STOP_SCRIPT="$SCRIPT_DIR/scripts/stop_task.sh"
+elif [ -f "$SCRIPT_DIR/stop_task.sh" ]; then
+    STOP_SCRIPT="$SCRIPT_DIR/stop_task.sh"
+else
+    echo "❌ 找不到 stop_task.sh 腳本！"
+    echo "請確認腳本位置："
+    echo "  - $SCRIPT_DIR/scripts/stop_task.sh"
+    echo "  - $SCRIPT_DIR/stop_task.sh"
+    exit 1
+fi
+
+echo "=== 停止 Task 服務 ==="
+echo "腳本路徑: $STOP_SCRIPT"
+echo ""
+
+# 執行停止腳本
+exec "$STOP_SCRIPT" 

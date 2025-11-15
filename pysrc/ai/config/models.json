@@ -1,0 +1,409 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2024-03-20",
+  "global_settings": {
+    "default_provider": "claude",
+    "fallback_providers": ["openai", "deepseek"],
+    "auto_retry_on_failure": true,
+    "max_concurrent_requests": 10,
+    "keep_alive_connections": 5,
+    "ssl_verify": true,
+    "rate_limits": {
+      "requests_per_min": 50,
+      "tokens_per_min": 50000
+    }
+  },
+  "providers": {
+    "claude": {
+      "name": "Claude",
+      "description": "Anthropic 提供的 Claude 系列大語言模型",
+      "api_key": "${CLAUDE_API_KEY}",
+      "api_base": "https://api.anthropic.com/v1",
+      "is_server_managed": true,
+      "default_model": "claude-3-sonnet-20240229",
+      "status": "active",
+      "retry_settings": {
+        "max_retries": 3,
+        "timeout": 30,
+        "backoff_factor": 1.5
+      },
+      "rate_limits": {
+        "requests_per_min": 50,
+        "tokens_per_min": 100000
+      },
+      "models": [
+        {
+          "id": "claude-3-sonnet-20240229",
+          "name": "Claude 3 Sonnet",
+          "description": "Claude 3 系列的中型模型",
+          "version": "20240229",
+          "release_date": "2024-02-29",
+          "context_length": 200000,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.9
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": true
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00003,
+            "output": 0.00015
+          }
+        }
+      ]
+    },
+    "openai": {
+      "name": "OpenAI",
+      "description": "OpenAI 提供的大语言模型服务",
+      "api_key": "${OPENAI_API_KEY}",
+      "api_base": "https://api.openai.com/v1",
+      "is_server_managed": true,
+      "default_model": "gpt-4o",
+      "status": "active",
+      "retry_settings": {
+        "max_retries": 5,
+        "timeout": 60,
+        "backoff_factor": 2.0
+      },
+      "rate_limits": {
+        "requests_per_min": 40,
+        "tokens_per_min": 40000
+      },
+      "embedding_model": "text-embedding-3-small",
+      "models": [
+        {
+          "id": "text-embedding-3-small",
+          "name": "Text Embedding 3 Small",
+          "description": "用於生成文本嵌入向量的模型",
+          "version": "3.0",
+          "release_date": "2024-01-25",
+          "capabilities": {
+            "embedding": true
+          },
+          "context_length": 8191,
+          "cost_per_token": 0.00002,
+          "parameters": {
+            "dimensions": 1536
+          }
+        },
+        {
+          "id": "gpt-4-turbo",
+          "name": "GPT-4 Turbo",
+          "description": "最新的 GPT-4 模型，支持更长上下文",
+          "version": "0125",
+          "release_date": "2024-01-25",
+          "context_length": 128000,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": false
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00001,
+            "output": 0.00003
+          },
+          "cost_output_token": 0.00003
+        },
+        {
+          "id": "gpt-4",
+          "name": "GPT-4",
+          "description": "强大的基础 GPT-4 模型",
+          "version": "0613",
+          "release_date": "2023-06-13",
+          "context_length": 8192,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": false
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00003,
+            "output": 0.00006
+          }
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "provider": "openai",
+          "version": "2024-05-13",
+          "context_length": 128000,
+          "temperature": 0.7,
+          "max_tokens": 4096,
+          "cost_input_token": 0.000005,
+          "cost_output_token": 0.000015
+        }
+      ]
+    },
+    "grok": {
+      "name": "Grok",
+      "description": "xAI 提供的 Grok 系列大语言模型",
+      "api_key": "${GROK_API_KEY}",
+      "api_base": "https://api.grok.x.ai/v1",
+      "is_server_managed": false,
+      "default_model": "grok-1.5",
+      "status": "active",
+      "retry_settings": {
+        "max_retries": 3,
+        "timeout": 30,
+        "backoff_factor": 1.5
+      },
+      "rate_limits": {
+        "requests_per_min": 100,
+        "tokens_per_min": 80000
+      },
+      "models": [
+        {
+          "id": "grok-1.5",
+          "name": "Grok-1.5",
+          "description": "最新的 Grok 1.5 版本模型",
+          "version": "1.5",
+          "release_date": "2024-03-14",
+          "context_length": 16384,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": true
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00002,
+            "output": 0.00004
+          }
+        },
+        {
+          "id": "grok-1",
+          "name": "Grok-1",
+          "description": "Grok 基础版模型",
+          "version": "1.0",
+          "release_date": "2023-11-04",
+          "context_length": 8192,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 2048,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": true
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00001,
+            "output": 0.00002
+          }
+        }
+      ]
+    },
+    "gemini": {
+      "name": "Gemini",
+      "description": "Google 提供的 Gemini 系列大语言模型",
+      "api_key": "${GEMINI_API_KEY}",
+      "api_base": "https://generativelanguage.googleapis.com/v1",
+      "is_server_managed": false,
+      "default_model": "gemini-1.5-pro",
+      "status": "active",
+      "retry_settings": {
+        "max_retries": 3,
+        "timeout": 30,
+        "backoff_factor": 1.5
+      },
+      "rate_limits": {
+        "requests_per_min": 150,
+        "tokens_per_min": 120000
+      },
+      "models": [
+        {
+          "id": "gemini-1.5-pro",
+          "name": "Gemini 1.5 Pro",
+          "description": "最新的 Gemini 1.5 专业版模型",
+          "version": "1.5",
+          "release_date": "2024-03-14",
+          "context_length": 1000000,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 8192,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": true
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.00001,
+            "output": 0.00002
+          }
+        },
+        {
+          "id": "gemini-pro",
+          "name": "Gemini Pro",
+          "description": "Gemini Pro 基础版模型",
+          "version": "1.0",
+          "release_date": "2023-12-13",
+          "context_length": 32768,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.1,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": true
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.000005,
+            "output": 0.00001
+          }
+        }
+      ]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "description": "DeepSeek AI 提供的大语言模型服务",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "api_base": "https://api.deepseek.com/v1",
+      "is_server_managed": true,
+      "default_model": "deepseek-chat",
+      "status": "active",
+      "retry_settings": {
+        "max_retries": 3,
+        "timeout": 60,
+        "backoff_factor": 2
+      },
+      "rate_limits": {
+        "requests_per_min": 60,
+        "tokens_per_min": 90000
+      },
+      "models": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek Chat",
+          "description": "通用对话模型",
+          "version": "1.0",
+          "release_date": "2023-11-15",
+          "context_length": 32768,
+          "parameters": {
+            "temperature": 0.7,
+            "max_tokens": 4096,
+            "top_p": 0.9,
+            "frequency_penalty": 0.2,
+            "presence_penalty": 0.0,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": false
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.0001,
+            "output": 0.0002
+          }
+        },
+        {
+          "id": "deepseek-coder",
+          "name": "DeepSeek Coder",
+          "description": "专门用于代码生成和理解的模型",
+          "version": "2.0",
+          "release_date": "2024-01-20",
+          "context_length": 32768,
+          "parameters": {
+            "temperature": 0.5,
+            "max_tokens": 4096,
+            "top_p": 0.95,
+            "frequency_penalty": 0.1,
+            "presence_penalty": 0.0,
+            "stop": null
+          },
+          "capabilities": {
+            "chat": true,
+            "completion": true,
+            "embedding": false
+          },
+          "is_active": true,
+          "cost_per_token": {
+            "input": 0.0001,
+            "output": 0.0002
+          }
+        }
+      ]
+    },
+    "qwen": {
+      "name": "阿里雲 Qwen",
+      "description": "阿里雲智能向量服務",
+      "api_key": "${QWEN_API_KEY}",
+      "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "status": "active",
+      "is_server_managed": true,
+      "default_model": "text-embedding-v1",
+      "retry_settings": {
+        "max_retries": 5,
+        "timeout": 60,
+        "backoff_factor": 1.5
+      },
+      "rate_limits": {
+        "requests_per_min": 100,
+        "tokens_per_min": 100000
+      },
+      "models": [
+        {
+          "id": "text-embedding-v1",
+          "name": "Qwen Embedding",
+          "description": "通用文本向量模型",
+          "capabilities": ["embedding"],
+          "context_length": 2048,
+          "cost_per_token": 0.0001,
+          "parameters": {
+            "max_tokens": 1536
+          },
+          "is_active": true
+        }
+      ]
+    }
+  }
+}

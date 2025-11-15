@@ -1,0 +1,100 @@
+/* 通用樣式 */
+.shape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-color: var(--shape-bg, rgba(0, 123, 255, 0.5));
+    padding: var(--shape-padding, 10px);
+    transition: all 0.3s ease;
+}
+
+/* 膠囊形 */
+.capsule {
+    border-radius: 50px;
+    padding: 8px 20px;
+    background-color: var(--shape-bg, rgba(255, 255, 255, 0.2));
+    min-width: 80px;
+}
+
+/* 長方形 */
+.rectangle {
+    border-radius: 8px;
+    padding: 20px;
+    background-color: var(--shape-bg, rgba(0, 0, 0, 0.5));
+    min-width: 200px;
+    flex-direction: column;
+}
+
+/* 六角形 */
+.hexagon {
+    width: 300px;
+    height: 150px;  /* 降低高度 */
+    background-color: var(--shape-bg);
+    clip-path: polygon(
+      2% 35%,    /* 上邊更靠近中心 */
+      98% 35%,   /* 上邊更靠近中心 */
+      100% 50%,  /* 右中顶点 */
+      98% 65%,   /* 下邊更靠近中心 */
+      2% 65%,    /* 下邊更靠近中心 */
+      0% 50%     /* 左中顶点 */
+    );
+    padding: 30px;
+    flex-direction: column;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 五邊形（下方長方形 + 上方等邊三角形） */
+.pentagon {
+    position: relative;
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+/* 連接線通用樣式 */
+.connector {
+    background-color: var(--connector-color, rgba(255, 255, 255, 0.6));
+    width: var(--connector-length, 100px);
+    height: var(--connector-thickness, 2px);
+}
+
+/* 垂直連接線 */
+.connector.vertical {
+    width: var(--connector-thickness, 2px);
+    height: var(--connector-length, 100px);
+}
+
+/* 連接點通用樣式 */
+.connection-point {
+    width: var(--point-size, 10px);
+    /* 點的大小 */
+    height: var(--point-size, 10px);
+    background-color: var(--point-color, #007bff);
+    /* 點的顏色 */
+    border-radius: 50%;
+    /* 圓形 */
+}
+
+/* 箭頭樣式 */
+.arrow {
+    width: 30px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.arrow.right {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arrow.left {
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* 上箭頭 */
+.arrow.up {
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+/* 下箭頭 */
+.arrow.down {
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+}

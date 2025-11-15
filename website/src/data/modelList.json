@@ -1,0 +1,35 @@
+[
+  {
+    "id": "xgboost-202403",
+    "name": "XGBoost v2024.03",
+    "type": "XGBoost",
+    "version": "1.2.0",
+    "trainingDate": "2024-03-15T09:30:00",
+    "parameters": {
+      "n_estimators": 150,
+      "max_depth": 6,
+      "learning_rate": 0.05
+    },
+    "evaluation": {
+      "score": 0.89,
+      "std_dev": 0.12,
+      "direction": "improving"
+    }
+  },
+  {
+    "id": "prophet-202402",
+    "name": "Prophet Baseline",
+    "type": "Prophet",
+    "version": "0.9.5",
+    "trainingDate": "2024-02-28T14:20:00",
+    "parameters": {
+      "seasonality_mode": "multiplicative",
+      "changepoint_prior_scale": 0.05
+    },
+    "evaluation": {
+      "score": 0.78,
+      "std_dev": 0.18,
+      "direction": "stable"
+    }
+  }
+]

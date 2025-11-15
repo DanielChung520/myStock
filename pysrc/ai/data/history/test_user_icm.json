@@ -1,0 +1,117 @@
+{
+  "room_id": "test_room",
+  "messages": [
+    {
+      "timestamp": "2025-06-20T22:55:05.061788",
+      "role": "user",
+      "content": "測試消息",
+      "tags": [
+        "測試"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_0_1750431954",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "測試"
+          ],
+          "summary": "這是一條測試消息,沒有特定主題或實體被提及。"
+        },
+        "analyzed_at": "2025-06-20T23:05:54.715796"
+      }
+    },
+    {
+      "timestamp": "2025-06-20T23:05:50.423248",
+      "role": "user",
+      "content": "你好，這是一個測試消息",
+      "tags": [
+        "用戶輸入",
+        "問候",
+        "測試"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_1_1750431957",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "問候",
+            "測試"
+          ],
+          "summary": "這是一個測試消息,沒有實質內容。"
+        },
+        "analyzed_at": "2025-06-20T23:05:57.345703"
+      }
+    },
+    {
+      "timestamp": "2025-06-20T23:05:52.878985",
+      "role": "ai",
+      "content": "這是來自 default 的回應：當前提問：你好，這是一個測試消息\n\n過去提起：\n用戶：測試消息",
+      "tags": [
+        "default",
+        "問候",
+        "AI回應",
+        "測試消息"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_2_1750431959",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "測試消息",
+            "問候"
+          ],
+          "summary": "這是一條測試消息,用於驗證系統的回應能力。"
+        },
+        "analyzed_at": "2025-06-20T23:05:59.610694"
+      }
+    },
+    {
+      "timestamp": "2025-06-20T23:06:02.201730",
+      "role": "user",
+      "content": "你好，這是一個測試消息",
+      "tags": [
+        "用戶輸入",
+        "問候",
+        "測試"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_3_1750431966",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "問候",
+            "測試"
+          ],
+          "summary": "這是一個測試消息,沒有實質內容。"
+        },
+        "analyzed_at": "2025-06-20T23:06:06.469878"
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>企業 AI 整合架構圖 — SmartQ 與 MCP</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --muted:#94a3b8;
+      --glass:rgba(255,255,255,0.04);
+      --frontend:#3b82f6;
+      --integration:#10b981;
+      --data:#f59e0b;
+      --vectordb:#8b5cf6;
+      --enterprise:#ef4444;
+      --mcp:#06b6d4;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%, #071827 60%);font-family:Inter,system-ui,Segoe UI,Roboto,'Noto Sans TC',sans-serif;color:#e6eef6}
+    .wrap{max-width:1400px;margin:28px auto;padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    h1{font-size:22px;margin:0 0 12px}
+    p.lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+    .canvas{background:var(--card);border-radius:10px;padding:18px;position:relative;overflow:auto}
+    svg{width:100%;height:700px}
+
+    /* Different colored boxes for different layers */
+    .box-frontend{fill:rgba(59,130,246,0.1);stroke:var(--frontend);stroke-width:2}
+    .box-mcp{fill:rgba(6,182,212,0.1);stroke:var(--mcp);stroke-width:2}
+    .box-integration{fill:rgba(16,185,129,0.1);stroke:var(--integration);stroke-width:2}
+    .box-data{fill:rgba(245,158,11,0.1);stroke:var(--data);stroke-width:2}
+    .box-vectordb{fill:rgba(139,92,246,0.1);stroke:var(--vectordb);stroke-width:2}
+    .box-enterprise{fill:rgba(239,68,68,0.1);stroke:var(--enterprise);stroke-width:2}
+
+    .box-title{font-size:14px;fill:#cfeff6;font-weight:600}
+    .box-sub{font-size:11px;fill:var(--muted)}
+
+    /* Different arrow styles */
+    .arrow-primary{stroke:var(--accent);stroke-width:2.5;marker-end:url(#arrow-primary)}
+    .arrow-data{stroke:var(--data);stroke-width:2;marker-end:url(#arrow-data)}
+    .arrow-retrieval{stroke:var(--vectordb);stroke-width:2;marker-end:url(#arrow-retrieval);stroke-dasharray:8,4}
+    .arrow-integration{stroke:var(--integration);stroke-width:2;marker-end:url(#arrow-integration)}
+
+    .controls{display:flex;gap:8px;align-items:center;margin-top:14px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);padding:8px 12px;border-radius:8px;cursor:pointer}
+    button:hover{background:rgba(255,255,255,0.02)}
+    .note{color:var(--muted);font-size:13px;margin-left:auto}
+
+    .legend{margin-top:16px;display:flex;gap:24px;flex-wrap:wrap;font-size:12px}
+    .legend-item{display:flex;align-items:center;gap:6px}
+    .legend-color{width:12px;height:12px;border-radius:3px}
+
+    @media (max-width:720px){svg{height:900px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>企業 AI 前後台整合架構圖</h1>
+    <p class="lead">SmartQ 前端與企業後台整合方案：透過 MCP Server 統一接口，整合 ERP/MES/PLM 系統與自建 KM 向量庫</p>
+
+    <div class="canvas">
+      <svg viewBox="0 0 1300 700" xmlns="http://www.w3.org/2000/svg" id="diagram">
+        <defs>
+          <marker id="arrow-primary" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+          </marker>
+          <marker id="arrow-data" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--data)"/>
+          </marker>
+          <marker id="arrow-retrieval" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--vectordb)"/>
+          </marker>
+          <marker id="arrow-integration" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--integration)"/>
+          </marker>
+        </defs>
+
+        <!-- Layer Labels -->
+        <text x="20" y="30" class="box-sub" fill="var(--frontend)">前端層</text>
+        <text x="20" y="140" class="box-sub" fill="var(--mcp)">API 閘道層</text>
+        <text x="20" y="280" class="box-sub" fill="var(--integration)">資料整合層</text>
+        <text x="20" y="450" class="box-sub" fill="var(--enterprise)">企業系統層</text>
+
+        <!-- Frontend: SmartQ -->
+        <rect x="120" y="40" rx="12" ry="12" width="280" height="80" class="box-frontend"/>
+        <text x="260" y="65" text-anchor="middle" class="box-title">SmartQ 前端助理</text>
+        <text x="260" y="85" text-anchor="middle" class="box-sub">用戶介面 / RAG UI / LLM 對話</text>
+        <text x="260" y="105" text-anchor="middle" class="box-sub">內建 VectorDB (第三方)</text>
+
+        <!-- MCP Server -->
+        <rect x="120" y="150" rx="12" ry="12" width="380" height="100" class="box-mcp"/>
+        <text x="310" y="180" text-anchor="middle" class="box-title">MCP Server (HCI負責開發)</text>
+        <text x="310" y="200" text-anchor="middle" class="box-sub">統一 API 閘道 / 路由分發 / 身分驗證</text>
+        <text x="310" y="220" text-anchor="middle" class="box-sub">OpenAPI 規範 / Function Calling 介面</text>
+        <text x="310" y="240" text-anchor="middle" class="box-sub">Rate Limiting / Audit Log</text>
+
+        <!-- Your Custom KM VectorDB -->
+        <rect x="580" y="40" rx="12" ry="12" width="300" height="100" class="box-vectordb"/>
+        <text x="730" y="70" text-anchor="middle" class="box-title">HCI KM 向量庫</text>
+        <text x="730" y="90" text-anchor="middle" class="box-sub">文件切片 / Embeddings / Metadata</text>
+        <text x="730" y="110" text-anchor="middle" class="box-sub">Weaviate / Milvus / pgvector</text>
+        <text x="730" y="130" text-anchor="middle" class="box-sub">由HCI控制的檢索服務</text>
+
+        <!-- Data Integration Layer -->
+        <rect x="120" y="290" rx="12" ry="12" width="500" height="120" class="box-integration"/>
+        <text x="370" y="320" text-anchor="middle" class="box-title">資料整合層 (HCI負責建置)</text>
+        <text x="370" y="340" text-anchor="middle" class="box-sub">ETL / CDC / Data Lake / 統一 Schema</text>
+        <text x="370" y="360" text-anchor="middle" class="box-sub">資料清洗 / 標準化 / 主資料管理</text>
+        <text x="370" y="380" text-anchor="middle" class="box-sub">支援多種資料來源整合</text>
+        <text x="370" y="400" text-anchor="middle" class="box-sub">提供結構化查詢介面</text>
+
+        <!-- SQL-AI Engine -->
+        <rect x="680" y="290" rx="12" ry="12" width="280" height="120" class="box-data"/>
+        <text x="820" y="320" text-anchor="middle" class="box-title">SQL-AI 查詢引擎</text>
+        <text x="820" y="340" text-anchor="middle" class="box-sub">自然語言 → SQL 轉換</text>
+        <text x="820" y="360" text-anchor="middle" class="box-sub">Schema-aware 查詢</text>
+        <text x="820" y="380" text-anchor="middle" class="box-sub">安全性檢查與優化</text>
+        <text x="820" y="400" text-anchor="middle" class="box-sub">查詢結果格式化</text>
+
+        <!-- Enterprise Systems -->
+        <rect x="80" y="460" rx="10" ry="10" width="160" height="100" class="box-enterprise"/>
+        <text x="160" y="485" text-anchor="middle" class="box-title">ERP 系統</text>
+        <text x="160" y="505" text-anchor="middle" class="box-sub">財務 / 採購 / 銷售</text>
+        <text x="160" y="525" text-anchor="middle" class="box-sub">庫存 / 會計</text>
+
+        <rect x="260" y="460" rx="10" ry="10" width="160" height="100" class="box-enterprise"/>
+        <text x="340" y="485" text-anchor="middle" class="box-title">MES 系統</text>
+        <text x="340" y="505" text-anchor="middle" class="box-sub">生產執行</text>
+        <text x="340" y="525" text-anchor="middle" class="box-sub">品質管理</text>
+
+        <rect x="440" y="460" rx="10" ry="10" width="160" height="100" class="box-enterprise"/>
+        <text x="520" y="485" text-anchor="middle" class="box-title">PLM 系統</text>
+        <text x="520" y="505" text-anchor="middle" class="box-sub">產品生命週期</text>
+        <text x="520" y="525" text-anchor="middle" class="box-sub">設計變更管理</text>
+
+        <rect x="620" y="460" rx="10" ry="10" width="160" height="100" class="box-enterprise"/>
+        <text x="700" y="485" text-anchor="middle" class="box-title">其他系統</text>
+        <text x="700" y="505" text-anchor="middle" class="box-sub">HR / CRM</text>
+        <text x="700" y="525" text-anchor="middle" class="box-sub">Legacy DB</text>
+
+        <!-- Process APIs -->
+        <rect x="1000" y="150" rx="10" ry="10" width="240" height="100" class="box-mcp"/>
+        <text x="1120" y="180" text-anchor="middle" class="box-title">封裝的業務流程 API</text>
+        <text x="1120" y="200" text-anchor="middle" class="box-sub">客製化業務邏輯</text>
+        <text x="1120" y="220" text-anchor="middle" class="box-sub">工作流程自動化</text>
+        <text x="1120" y="240" text-anchor="middle" class="box-sub">複合型查詢處理</text>
+
+        <!-- Connection Lines -->
+        <!-- SmartQ to MCP -->
+        <path d="M260,120 L260,150" class="arrow-primary"/>
+        <text x="270" y="135" class="box-sub" fill="var(--accent)">OpenAPI 呼叫</text>
+
+        <!-- SmartQ to Custom VectorDB (optional direct connection) -->
+        <path d="M400,80 L580,90" class="arrow-retrieval"/>
+        <text x="450" y="75" class="box-sub" fill="var(--vectordb)">備用檢索路徑</text>
+
+        <!-- MCP to Custom VectorDB -->
+        <path d="M500,180 L580,120" class="arrow-retrieval"/>
+        <text x="520" y="140" class="box-sub" fill="var(--vectordb)">KM 檢索</text>
+
+        <!-- MCP to Data Integration -->
+        <path d="M310,250 L370,290" class="arrow-integration"/>
+        <text x="325" y="275" class="box-sub" fill="var(--integration)">資料查詢</text>
+
+        <!-- MCP to Process APIs -->
+        <path d="M500,200 L1000,200" class="arrow-primary"/>
+        <text x="700" y="185" class="box-sub" fill="var(--accent)">業務流程呼叫</text>
+
+        <!-- Data Integration to SQL-AI -->
+        <path d="M620,350 L680,350" class="arrow-data"/>
+        <text x="630" y="340" class="box-sub" fill="var(--data)">結構化查詢</text>
+
+        <!-- Data Integration to Enterprise Systems -->
+        <path d="M160,410 L160,460" class="arrow-integration"/>
+        <path d="M340,410 L340,460" class="arrow-integration"/>
+        <path d="M520,410 L520,460" class="arrow-integration"/>
+        <path d="M700,410 L700,460" class="arrow-integration"/>
+
+        <!-- Data flow labels -->
+        <text x="130" y="435" class="box-sub" fill="var(--integration)">ETL</text>
+        <text x="310" y="435" class="box-sub" fill="var(--integration)">CDC</text>
+        <text x="490" y="435" class="box-sub" fill="var(--integration)">API</text>
+        <text x="670" y="435" class="box-sub" fill="var(--integration)">整合</text>
+
+        <!-- Additional info box -->
+        <g transform="translate(40,580)">
+          <rect x="0" y="0" width="1220" height="100" rx="10" ry="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.02)"/>
+          <text x="16" y="24" class="box-title" fill="var(--accent)">架構設計重點</text>
+          <text x="16" y="44" class="box-sub">• MCP Server 作為統一 API 閘道，SmartQ 僅需對接單一介面，簡化整合複雜度</text>
+          <text x="16" y="60" class="box-sub">• 自建 KM 向量庫確保企業知識的完全控制權，支援客製化檢索邏輯</text>
+          <text x="16" y="76" class="box-sub">• 資料整合層統一不同系統的資料格式，SQL-AI 提供自然語言查詢能力</text>
+          <text x="16" y="92" class="box-sub">• 彈性的業務流程 API 封裝，支援複雜的企業邏輯與工作流程</text>
+        </g>
+
+      </svg>
+
+      <div class="controls">
+        <button id="exportBtn">匯出 PNG</button>
+        <button id="downloadSvg">下載 SVG</button>
+        <div class="note">架構支援企業級 AI 應用的完整整合方案</div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--frontend)"></div>
+          <span>前端層</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--mcp)"></div>
+          <span>API 閘道</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--integration)"></div>
+          <span>資料整合</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--data)"></div>
+          <span>查詢引擎</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--vectordb)"></div>
+          <span>向量庫</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background:var(--enterprise)"></div>
+          <span>企業系統</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  function svgToPng(svgEl, scale = 2) {
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svgEl);
+    const blob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+    const URL = window.URL || window.webkitURL || window;
+    const blobURL = URL.createObjectURL(blob);
+
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(blobURL);
+        canvas.toBlob((b) => resolve(b), 'image/png');
+      };
+      img.onerror = reject;
+      img.src = blobURL;
+    });
+  }
+
+  document.getElementById('exportBtn').addEventListener('click', async ()=>{
+    const svg = document.getElementById('diagram');
+    try{
+      const blob = await svgToPng(svg,2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ai-architecture-optimized.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }catch(e){alert('匯出失敗：'+e)}
+  });
+
+  document.getElementById('downloadSvg').addEventListener('click', ()=>{
+    const svg = document.getElementById('diagram');
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svg);
+    const blob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'ai-architecture-optimized.svg'; document.body.appendChild(a); a.click(); a.remove();
+  });
+</script>
+</body>
+</html>

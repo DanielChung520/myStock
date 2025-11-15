@@ -1,0 +1,119 @@
+/* 通用表格容器樣式 */
+.accounts-table-container {
+  width: 99%;
+  height: 98%;
+  padding: 1rem;
+  margin: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.01);
+  border-radius: 1rem;
+}
+
+/* 表格外層容器 */
+.accounts-table-wrapper {
+  height: calc(100vh - 140px);
+  overflow: auto;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 表格本體樣式 */
+.accounts-table {
+  --TableCell-headBackground: #051423;  /* 統一使用深藍色背景 */
+  --TableRow-hoverBackground: rgba(0, 0, 0, 0.04);
+  
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* 深色模式適配 */
+@media (prefers-color-scheme: dark) {
+  .accounts-table {
+    --TableRow-hoverBackground: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* 表頭樣式 */
+.accounts-table thead th {
+  background-color: var(--TableCell-headBackground);
+  color: #ffffff !important;  /* 強制使用白色文字 */
+  font-weight: 500;
+  padding: 0.7rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 確保表頭中所有元素都使用白色文字 */
+.accounts-table thead th * {
+  color: #ffffff !important;
+}
+
+/* 表頭下拉按鈕樣式 */
+.accounts-table thead .MuiMenuButton-root {
+  color: #ffffff !important;
+}
+
+/* 表格行樣式 */
+.accounts-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 懸停效果 */
+.accounts-table tbody tr:hover {
+  background-color: var(--TableRow-hoverBackground);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: brightness(0.96);
+  backdrop-filter: brightness(0.96);
+}
+
+/* 深色模式適配 */
+@media (prefers-color-scheme: dark) {
+  .accounts-table tbody tr {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .accounts-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+  }
+
+  .accounts-table td {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* 表格單元格樣式 */
+.accounts-table td {
+  padding: 0.70rem;
+  color: var(--joy-palette-text-primary);
+}
+
+/* 確保表格內的文字顏色 */
+.accounts-table td .MuiTypography-root {
+  color: inherit !important;
+}
+
+/* 功能列表表格調整 */
+.accounts-table.function-list-table {
+  /* 保持與 accounts-table 相同的基本樣式 */
+  /* 如果需要特定調整，可以在這裡添加 */
+}
+
+/* 功能列表下拉按鈕樣式 */
+.accounts-table.function-list-table th .MuiMenuButton-root {
+  color: var(--joy-palette-text-primary);
+}
+
+/* 類型標籤樣式 */
+.function-type-chip {
+  font-size: 0.75rem;
+  padding: 0 0.5rem;
+}

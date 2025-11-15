@@ -1,0 +1,101 @@
+[
+  {
+    "role_name": "測試角色",
+    "description": "測試用角色",
+    "systemPrompt": {
+      "roleJob": "測試工作",
+      "skill": "測試技能",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態，\n如有文章文案輸出，請用Markdown格式",
+      "restrict": "測試、測試"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 1,
+    "timeStamp": "2025-06-22 13:24:47"
+  },
+  {
+    "role_name": "測試角色2",
+    "systemPrompt": {
+      "roleJob": "回答客戶問題並提供解決方案",
+      "skill": "自然語言處理、情緒分析、多語言支援",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 1,
+    "timeStamp": "2024-03-26 00:00:02"
+  },
+  {
+    "role_name": "測試角色22",
+    "systemPrompt": {
+      "roleJob": "回答客戶問題並提供解決方案",
+      "skill": "自然語言處理、情緒分析、多語言支援",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 1,
+    "timeStamp": "2024-03-26 00:00:03"
+  },
+  {
+    "role_name": "測試角色CCCCCCCC",
+    "systemPrompt": {
+      "roleJob": "回答客戶問題並提供解決方案",
+      "skill": "自然語言處理、情緒分析、多語言支援",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 1,
+    "timeStamp": "2024-03-26 00:00:04"
+  },
+  {
+    "role_name": "測試角色xxxxxxxxx",
+    "systemPrompt": {
+      "roleJob": "回答客戶問題並提供解決方案",
+      "skill": "自然語言處理、情緒分析、多語言支援",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 1,
+    "timeStamp": "2024-03-26 00:00:05"
+  },
+  {
+    "activate": 1,
+    "timeStamp": "2025-05-29 11:40:41",
+    "avatar": null,
+    "description": "",
+    "systemPrompt": {
+      "roleJob": "測試工作",
+      "skill": "測試技能",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "測試、測試"
+    },
+    "role_name": "測試角色MMMMM"
+  },
+  {
+    "activate": 1,
+    "timeStamp": "2025-06-19 23:12:09",
+    "avatar": "https://example.com/avatar.png",
+    "description": "",
+    "systemPrompt": {
+      "roleJob": "你主要負責系統的測試",
+      "skill": "1、自然語言處理、情緒分析、多語言支援\n2、如果你的回答是由提綱，或文章，請以Markdown格式輸出",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "role_name": "測試角色223333333"
+  },
+  {
+    "role_name": "測試角色2214547",
+    "systemPrompt": {
+      "roleJob": "回答客戶問題並提供解決方案",
+      "skill": "自然語言處理、情緒分析、多語言支援",
+      "knowledge": "公司產品資訊、市場趨勢、行業動態",
+      "restrict": "不得提供未經核實的資訊或承諾"
+    },
+    "avatar": "https://example.com/avatar.png",
+    "activate": 0,
+    "timeStamp": "2025-05-29 11:48:32"
+  }
+]

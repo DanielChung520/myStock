@@ -1,0 +1,74 @@
+[
+  {
+    "period": "2024-01",
+    "newsCnt": 744,
+    "positive": 41,
+    "negative": 43
+  },
+  {
+    "period": "2024-02",
+    "newsCnt": 576,
+    "positive": 38,
+    "negative": 18
+  },
+  {
+    "period": "2024-03",
+    "newsCnt": 648,
+    "positive": 0,
+    "negative": 57
+  },
+  {
+    "period": "2024-04",
+    "newsCnt": 514,
+    "positive": 23,
+    "negative": 4
+  },
+  {
+    "period": "2024-05",
+    "newsCnt": 453,
+    "positive": 95,
+    "negative": 49
+  },
+  {
+    "period": "2024-06",
+    "newsCnt": 420,
+    "positive": 19,
+    "negative": 100
+  },
+  {
+    "period": "2024-07",
+    "newsCnt": 465,
+    "positive": 19,
+    "negative": 24
+  },
+  {
+    "period": "2024-08",
+    "newsCnt": 712,
+    "positive": 97,
+    "negative": 66
+  },
+  {
+    "period": "2024-09",
+    "newsCnt": 673,
+    "positive": 83,
+    "negative": 83
+  },
+  {
+    "period": "2024-10",
+    "newsCnt": 966,
+    "positive": 33,
+    "negative": 85
+  },
+  {
+    "period": "2024-11",
+    "newsCnt": 821,
+    "positive": 73,
+    "negative": 28
+  },
+  {
+    "period": "2024-12",
+    "newsCnt": 720,
+    "positive": 36,
+    "negative": 55
+  }
+]

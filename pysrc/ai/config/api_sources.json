@@ -1,0 +1,12 @@
+{
+    "server_managed": {
+        "deepseek": true,
+        "qwen": true
+    },
+    "user_managed": {
+        "openai": true,
+        "claude": true,
+        "gemini": true,
+        "grok": true
+    }
+} 

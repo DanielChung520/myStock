@@ -1,0 +1,2 @@
+version,train_date,metrics,params,features
+20250211193828,2025-02-11T19:38:28.576938,"{'mse': 3485168322.9273753, 'mae': 48251.88288129792, 'r2': -0.06027812570594415, 'explained_variance': np.float64(0.07472392671232561)}","{'start_date': '2023-01-01', 'end_date': '2023-12-31', 'dept_id': None}","['order_year', 'order_month', 'order_week', 'season', 'is_month_end', 'is_month_start', 'dept_code', 'customer_type', 'industry_code', 'discount_rate']"

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Task 服務啟動指令檔
+# 使用方法: ./start_task
+
+# 獲取腳本所在目錄
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 自動尋找 restart_with_config.sh（啟動和重啟使用同一個腳本）
+RESTART_SCRIPT=""
+if [ -f "$SCRIPT_DIR/scripts/restart_with_config.sh" ]; then
+    RESTART_SCRIPT="$SCRIPT_DIR/scripts/restart_with_config.sh"
+else
+    echo "❌ 找不到 restart_with_config.sh 腳本！"
+    echo "請確認腳本位置："
+    echo "  - $SCRIPT_DIR/scripts/restart_with_config.sh"
+    exit 1
+fi
+
+echo "=== 啟動 Task 服務 ==="
+echo "腳本路徑: $RESTART_SCRIPT"
+echo ""
+
+# 執行啟動腳本
+exec "$RESTART_SCRIPT" 

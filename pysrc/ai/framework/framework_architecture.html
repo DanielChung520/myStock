@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企業級對話框架架構圖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .layer {
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .layer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .component {
+            border: 2px solid #e74c3c;
+            border-radius: 8px;
+            padding: 15px;
+            background: linear-gradient(145deg, #fff5f5, #ffe8e8);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .component-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #c0392b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .component-title::before {
+            content: "🔧";
+            font-size: 1.2em;
+        }
+
+        .component-english {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .component-description {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .component-functions {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .function-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .function-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #bdc3c7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .function-list li:last-child {
+            border-bottom: none;
+        }
+
+        .function-name {
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .function-desc {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+
+        .legend {
+            background: #f8f9fa;
+            border: 2px solid #95a5a6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .legend-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .legend-icon {
+            font-size: 1.5em;
+        }
+
+        .legend-text {
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .components {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">企業級對話框架架構圖</h1>
+        <p class="subtitle">Enterprise Chat Framework Architecture</p>
+
+        <div class="architecture">
+            <!-- 第1層: 接口層 -->
+            <div class="layer">
+                <div class="layer-title">第1層: 接口層 (Interface Layer)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">API 路由管理器</div>
+                        <div class="component-english">API Route Manager</div>
+                        <div class="component-description">
+                            處理HTTP請求路由，提供RESTful API接口，支持WebSocket連接
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">handle_chat_request()</span>
+                                    <span class="function-desc">處理聊天請求</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">handle_stream_request()</span>
+                                    <span class="function-desc">處理流式請求</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">handle_conversation_management()</span>
+                                    <span class="function-desc">管理對話會話</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">中間件管道</div>
+                        <div class="component-english">Middleware Pipeline</div>
+                        <div class="component-description">
+                            提供可擴展的中間件系統，支持請求預處理、驗證、日誌記錄
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">input_validation_middleware()</span>
+                                    <span class="function-desc">輸入驗證</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">session_management_middleware()</span>
+                                    <span class="function-desc">會話管理</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">cost_control_middleware()</span>
+                                    <span class="function-desc">成本控制</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇</div>
+
+            <!-- 第2層: 核心框架層 -->
+            <div class="layer">
+                <div class="layer-title">第2層: 核心框架層 (Core Framework Layer)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">企業對話框架</div>
+                        <div class="component-english">Enterprise Chat Framework</div>
+                        <div class="component-description">
+                            核心框架協調器，管理對話生命週期，整合所有組件
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">create_conversation()</span>
+                                    <span class="function-desc">創建對話會話</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">process_message()</span>
+                                    <span class="function-desc">處理用戶消息</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">execute_core_pipeline()</span>
+                                    <span class="function-desc">執行核心管道</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">manage_conversation_lifecycle()</span>
+                                    <span class="function-desc">管理對話生命週期</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">對話上下文管理器</div>
+                        <div class="component-english">Conversation Context Manager</div>
+                        <div class="component-description">
+                            管理對話狀態、上下文信息、會話元數據
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">ConversationContext</span>
+                                    <span class="function-desc">對話上下文數據類</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">ConversationState</span>
+                                    <span class="function-desc">對話狀態枚舉</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">ResponseType</span>
+                                    <span class="function-desc">響應類型枚舉</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇</div>
+
+            <!-- 第3層: 智能處理層 -->
+            <div class="layer">
+                <div class="layer-title">第3層: 智能處理層 (Intelligent Processing Layer)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">語義分析器</div>
+                        <div class="component-english">Semantic Analyzer</div>
+                        <div class="component-description">
+                            使用便宜的AI模型進行語義理解，提取主題、實體、情感、動作標記
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">analyze_semantics()</span>
+                                    <span class="function-desc">語義分析</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">batch_analyze()</span>
+                                    <span class="function-desc">批量分析</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">calculate_token_usage()</span>
+                                    <span class="function-desc">計算Token使用量</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">動作分發器</div>
+                        <div class="component-english">Action Dispatcher</div>
+                        <div class="component-description">
+                            根據語義分析結果觸發相應動作，管理動作優先級和依賴關係
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">execute_actions()</span>
+                                    <span class="function-desc">執行動作</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">execute_parallel_actions()</span>
+                                    <span class="function-desc">並行執行</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">get_action_summary()</span>
+                                    <span class="function-desc">獲取動作摘要</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">動作處理器</div>
+                        <div class="component-english">Action Handlers</div>
+                        <div class="component-description">
+                            實現具體的動作執行邏輯，包括資訊檢索、資料處理、外部API調用
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">handle_web_search()</span>
+                                    <span class="function-desc">網路搜索</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">handle_knowledge_search()</span>
+                                    <span class="function-desc">知識庫搜索</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">handle_data_analysis()</span>
+                                    <span class="function-desc">資料分析</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇</div>
+
+            <!-- 第4層: 記憶與存儲層 -->
+            <div class="layer">
+                <div class="layer-title">第4層: 記憶與存儲層 (Memory & Storage Layer)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">上下文記憶管理器</div>
+                        <div class="component-english">Context Memory Manager</div>
+                        <div class="component-description">
+                            管理對話歷史、向量化存儲、語義搜索、上下文檢索
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">save_message_async()</span>
+                                    <span class="function-desc">異步保存消息</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">search_similar_contexts()</span>
+                                    <span class="function-desc">語義搜索</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">get_recent_messages()</span>
+                                    <span class="function-desc">獲取最近消息</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">過濾管理器</div>
+                        <div class="component-english">Filter Manager</div>
+                        <div class="component-description">
+                            過濾無意義輸入，識別垃圾消息，提供內容質量控制
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">filter_input()</span>
+                                    <span class="function-desc">過濾輸入</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">load_filter_rules()</span>
+                                    <span class="function-desc">載入過濾規則</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">is_meaningless()</span>
+                                    <span class="function-desc">判斷無意義</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">⬇</div>
+
+            <!-- 第5層: 基礎設施層 -->
+            <div class="layer">
+                <div class="layer-title">第5層: 基礎設施層 (Infrastructure Layer)</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-title">LLM 服務適配器</div>
+                        <div class="component-english">LLM Service Adapter</div>
+                        <div class="component-description">
+                            適配不同的LLM提供商，支持OpenAI、Claude、本地模型等
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">call_llm()</span>
+                                    <span class="function-desc">調用LLM</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">call_llm_stream()</span>
+                                    <span class="function-desc">流式調用</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">handle_llm_response()</span>
+                                    <span class="function-desc">處理LLM響應</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">向量數據庫</div>
+                        <div class="component-english">Vector Database</div>
+                        <div class="component-description">
+                            存儲和檢索向量化文檔，支持語義搜索和相似度匹配
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">add_documents()</span>
+                                    <span class="function-desc">添加文檔</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">similarity_search()</span>
+                                    <span class="function-desc">相似度搜索</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">update_embeddings()</span>
+                                    <span class="function-desc">更新嵌入</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <div class="component-title">日誌與監控系統</div>
+                        <div class="component-english">Logging & Monitoring System</div>
+                        <div class="component-description">
+                            提供結構化日誌、性能監控、成本追蹤、審計記錄
+                        </div>
+                        <div class="component-functions">
+                            <ul class="function-list">
+                                <li>
+                                    <span class="function-name">semantic_logger</span>
+                                    <span class="function-desc">語義分析日誌</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">performance_monitor</span>
+                                    <span class="function-desc">性能監控</span>
+                                </li>
+                                <li>
+                                    <span class="function-name">cost_tracker</span>
+                                    <span class="function-desc">成本追蹤</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 圖例 -->
+        <div class="legend">
+            <div class="legend-title">架構圖例說明</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-icon">🔧</span>
+                    <span class="legend-text">核心組件 (Core Component)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">⬇</span>
+                    <span class="legend-text">數據流向 (Data Flow)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">📊</span>
+                    <span class="legend-text">處理層 (Processing Layer)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">💾</span>
+                    <span class="legend-text">存儲層 (Storage Layer)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">🔗</span>
+                    <span class="legend-text">接口層 (Interface Layer)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon">⚙️</span>
+                    <span class="legend-text">基礎設施 (Infrastructure)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

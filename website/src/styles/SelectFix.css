@@ -1,0 +1,10 @@
+/* 修復 Select 組件子元素樣式 */
+.MuiSelect-listbox {
+  padding: 8px !important;
+  background-color: var(--joy-palette-background-surface) !important;
+}
+
+.MuiOption-root {
+  min-height: 32px !important;
+  font-size: 0.875rem !important;
+} 

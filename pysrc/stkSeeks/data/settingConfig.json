@@ -1,0 +1,65 @@
+{
+  "XGBoost": {
+    "parameters": {
+      "n_estimators": 10000,
+      "max_depth": 4,
+      "learning_rate": 0.02,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 3,
+      "gamma": 0.1,
+      "objective": "binary:logistic",
+      "eval_metric": ["error", "logloss", "auc"],
+      "lambda": 1.0,
+      "alpha": 0.1,
+      "random_state": 42
+    },
+    "fit_params": {
+      "eval_set": ["test"],
+      "early_stopping_rounds": 50,
+      "verbose": true
+    }
+  },
+  "RandomForest": {
+    "parameters": {
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": 10,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "oob_score": false,
+      "n_jobs": -1,
+      "random_state": 42,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "class_weight": null
+    },
+    "training": {
+      "verbose": 1
+    }
+  },
+  "NeuralNetwork": {
+    "parameters": {
+      "hidden_layer_sizes": [64, 32],
+      "activation": "relu",
+      "solver": "adam",
+      "learning_rate_init": 0.001,
+      "max_iter": 200,
+      "batch_size": 32,
+      "early_stopping": true,
+      "alpha": 0.0001,
+      "random_state": 42
+    },
+    "training": {
+      "verbose": 1
+    }
+  },
+  "data_split": {
+    "train_size": 0.8,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "traning_days": 3000
+}

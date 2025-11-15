@@ -1,0 +1,27 @@
+#!/bin/bash
+# Task 服務狀態檢查指令檔
+# 使用方法: ./check_task
+
+# 獲取腳本所在目錄
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 自動尋找 check_task.sh
+CHECK_SCRIPT=""
+if [ -f "$SCRIPT_DIR/scripts/check_task.sh" ]; then
+    CHECK_SCRIPT="$SCRIPT_DIR/scripts/check_task.sh"
+elif [ -f "$SCRIPT_DIR/check_task.sh" ]; then
+    CHECK_SCRIPT="$SCRIPT_DIR/check_task.sh"
+else
+    echo "❌ 找不到 check_task.sh 腳本！"
+    echo "請確認腳本位置："
+    echo "  - $SCRIPT_DIR/scripts/check_task.sh"
+    echo "  - $SCRIPT_DIR/check_task.sh"
+    exit 1
+fi
+
+echo "=== 檢查 Task 服務狀態 ==="
+echo "腳本路徑: $CHECK_SCRIPT"
+echo ""
+
+# 執行檢查腳本
+exec "$CHECK_SCRIPT" 

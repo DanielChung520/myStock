@@ -1,0 +1,246 @@
+{
+  "portfolio": {
+    "concept": {
+      "name": "半導體",
+      "stocks": [
+        {
+          "symbol": "2330.TW",
+          "weight": 50,
+          "max_position": 1000000,
+          "min_position": 0
+        },
+        {
+          "symbol": "2464.TW",
+          "weight": 50,
+          "max_position": 1000000,
+          "min_position": 0
+        }
+      ],
+      "rebalance_frequency": "weekly",
+      "weight_deviation_threshold": 0.5
+    }
+  },
+  "concept": {
+    "name": "上市生技",
+    "stocks": [
+      {
+        "symbol": "1707.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "1762.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "1783.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "1788.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "1795.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4104.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4106.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4108.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4119.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4133.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4137.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4142.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4148.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4155.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4164.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4190.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4736.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4737.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "4746.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6446.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6472.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6491.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6541.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6550.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6598.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6657.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6666.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6782.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6796.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6861.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6885.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6919.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6931.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6936.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6949.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      },
+      {
+        "symbol": "6955.TW",
+        "weight": 0,
+        "max_position": 0,
+        "min_position": 0
+      }
+    ],
+    "rebalance_frequency": "weekly",
+    "weight_deviation_threshold": 0.5
+  }
+} 

@@ -1,0 +1,17 @@
+Provider,Model ID,Model Name,Version,Release Date,Context Length
+OpenAI,gpt-4-turbo,GPT-4 Turbo,0125,2024-01-25,128000
+OpenAI,gpt-4,GPT-4,0613,2023-06-13,8192
+OpenAI,gpt-3.5-turbo,GPT-3.5 Turbo,0125,2024-01-25,16385
+Grok,grok-1,Grok-1,1.0,2023-11-04,8192
+Grok,grok-1.5,Grok-1.5,1.5,2024-03-14,16384
+Claude,claude-3-opus,Claude 3 Opus,1.0,2024-03-04,200000
+Claude,claude-3-sonnet,Claude 3 Sonnet,1.0,2024-03-04,200000
+Claude,claude-3-haiku,Claude 3 Haiku,1.0,2024-03-04,200000
+Gemini,gemini-1.5-pro,Gemini 1.5 Pro,1.5,2024-03-14,1000000
+Gemini,gemini-pro,Gemini Pro,1.0,2023-12-13,32768
+Gemini,gemini-ultra,Gemini Ultra,1.0,2024-03-14,32768
+DeepSeek,deepseek-chat,DeepSeek Chat,1.0,2023-11-15,32768
+DeepSeek,deepseek-coder,DeepSeek Coder,2.0,2024-01-20,32768
+Qwen,qwen-max,Qwen-Max,1.0,2024-03-14,32768
+Qwen,qwen-plus,Qwen-Plus,1.0,2024-03-14,32768
+Qwen,qwen-turbo,Qwen-Turbo,1.0,2024-03-14,32768

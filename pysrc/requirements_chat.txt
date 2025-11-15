@@ -1,0 +1,21 @@
+# 基礎依賴
+hypercorn>=0.15.0
+aiohttp>=3.8.0
+backoff>=2.2.0
+
+# LangChain 相關依賴（可選）
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.0
+langchain-chroma>=0.1.0
+langchain-text-splitters>=0.0.1
+
+# 向量數據庫
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# 其他依賴
+numpy>=1.21.0
+pandas>=1.3.0 

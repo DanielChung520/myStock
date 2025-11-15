@@ -1,0 +1,32 @@
+INFO:core.task_manager:Celery 初始化成功
+INFO:core.task_manager:Celery 初始化成功
+INFO:core.celery_app_simple:簡化版Celery定時任務配置完成
+INFO:flower.command:Visit me at http://0.0.0.0:5555
+INFO:flower.command:Broker: redis://localhost:6379/0
+INFO:flower.command:Registered tasks: 
+['celery.accumulate',
+ 'celery.backend_cleanup',
+ 'celery.chain',
+ 'celery.chord',
+ 'celery.chord_unlock',
+ 'celery.chunks',
+ 'celery.group',
+ 'celery.map',
+ 'celery.starmap',
+ 'celery_app_simple.debug_task',
+ 'core.celery_app_simple.debug_task',
+ 'task.tasks.ai_tasks.get_chat_history',
+ 'task.tasks.ai_tasks.process_chat_completion',
+ 'task.tasks.ai_tasks.save_chat_message',
+ 'task.tasks.ai_tasks.vectorize_messages',
+ 'task.tasks.generic_tasks.cleanup_old_tasks',
+ 'task.tasks.generic_tasks.execute_custom_task',
+ 'task.tasks.generic_tasks.health_check',
+ 'task.tasks.generic_tasks.schedule_task',
+ 'task.tasks.generic_tasks.test_task']
+INFO:kombu.mixins:Connected to redis://localhost:6379/0
+INFO:celery_app_simple:簡化版Celery定時任務配置完成
+ERROR:flower.events:Failed to capture events: 'Error 61 connecting to localhost:6379. Connection refused.', trying again in 1 seconds.
+ERROR:flower.events:Failed to capture events: 'Error 61 connecting to localhost:6379. Connection refused.', trying again in 2 seconds.
+INFO:flower.command:15 detected, shutting down
+ERROR:flower.events:Failed to capture events: 'Error 61 connecting to localhost:6379. Connection refused.', trying again in 4 seconds.

@@ -1,0 +1,37 @@
+{
+  "role": "default",
+  "user_id": "1",
+  "catalog": "測試文件",
+  "km_list": [
+    {
+      "id": "doc_20250531215135",
+      "title": "菁链VCC",
+      "description": "菁链",
+      "category": "pdf",
+      "source_type": "pdf",
+      "original_name": "菁链VCC.pdf",
+      "created_at": "2025-05-31T21:51:35.260740",
+      "updated_at": "2025-06-01T20:26:37.244521",
+      "status": "completed",
+      "tags": [
+        "菁链"
+      ]
+    },
+    {
+      "id": "doc_20250531225002",
+      "title": "迪駒對外投資計畫說明書 2023-A08",
+      "description": "迪駒對外投資計畫說明書",
+      "category": "知識類",
+      "source_type": "pdf",
+      "original_name": "SPA-SUGAR ICUMSA45-TANSGA-ZHONHNONG.pdf",
+      "created_at": "2025-05-31T22:50:02.407394",
+      "updated_at": "2025-06-12T21:08:50.959792",
+      "status": "completed",
+      "tags": [
+        "說明書",
+        "投資計畫"
+      ],
+      "error_msg": ""
+    }
+  ]
+}

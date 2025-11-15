@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS 系統架構層級模組圖</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 900px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .layer {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            color: #f5f5f5;
+        }
+        .layer h2 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+        .modules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .module {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            background-color: #fff;
+            color: #900;
+        }
+        /* 為每個層級分配不同深色背景和淺色文字 */
+        .service-layer {
+            background-color: #2e7d32;
+        }
+        .service-layer h2 {
+            color: #e8f5e9;
+        }
+        .business-layer {
+            background-color: #311b92;
+        }
+        .business-layer h2 {
+            color: #ede7f6;
+        }
+        .core-layer {
+            background-color: #e65100;
+        }
+        .core-layer h2 {
+            color: #fff3e0;
+        }
+        .data-layer {
+            background-color: #01579b;
+        }
+        .data-layer h2 {
+            color: #e1f5fe;
+        }
+        .hardware-layer {
+            background-color: #880e4f;
+        }
+        .hardware-layer h2 {
+            color: #fce4ec;
+        }
+        /* 為每個層級的模組分配不同淺色背景和深色文字 */
+        .service-layer .module { background-color: #f0f6f0; color: #1b5e20; }
+        .business-layer .module { background-color: #efecf6; color: #311b92; }
+        .core-layer .module { background-color: #f0e4e0; color: #bf360c; }
+        .data-layer .module { background-color: #ebf0f4; color: #01579b; }
+        .hardware-layer .module { background-color: #f9edf1; color: #880e4f; }
+        .arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #555;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 功能服務層 -->
+        <div class="layer service-layer">
+            <h2>功能服務層</h2>
+            <div class="modules">
+                <div class="module">能源監控儀表板</div>
+                <div class="module">報表生成與分析</div>
+                <div class="module">遠端設備控制</div>
+                <div class="module">警報與通知系統</div>
+                <div class="module">綠電憑證管理</div>
+            </div>
+        </div>
+        <div class="arrow">↓↑</div>
+
+        <!-- 業務邏輯層 -->
+        <div class="layer business-layer">
+            <h2>業務邏輯層</h2>
+            <div class="modules">
+                <div class="module">需量管控邏輯</div>
+                <div class="module">能源交易策略</div>
+                <div class="module">碳排放計算</div>
+                <div class="module">儲能充放電排程</div>
+                <div class="module">電網調度優化</div>
+            </div>
+        </div>
+        <div class="arrow">↓↑</div>
+
+        <!-- 核心功能組件 -->
+        <div class="layer core-layer">
+            <h2>核心功能組件</h2>
+            <div class="modules">
+                <div class="module">能源預測模組</div>
+                <div class="module">自動化控制引擎</div>
+                <div class="module">數據可視化引擎</div>
+                <div class="module">安全保護模組</div>
+                <div class="module">API 整合服務</div>
+            </div>
+        </div>
+        <div class="arrow">↓↑</div>
+
+        <!-- 數據層 -->
+        <div class="layer data-layer">
+            <h2>數據層</h2>
+            <div class="modules">
+                <div class="module">實時數據採集</div>
+                <div class="module">歷史數據儲存</div>
+                <div class="module">數據清洗與處理</div>
+                <div class="module">天氣與電價數據</div>
+                <div class="module">設備狀態數據</div>
+            </div>
+        </div>
+        <div class="arrow">↓↑</div>
+
+        <!-- 底層硬體層 -->
+        <div class="layer hardware-layer">
+            <h2>底層硬體層</h2>
+            <div class="modules">
+                <div class="module">智慧電表</div>
+                <div class="module">IoT 感測器</div>
+                <div class="module">儲能系統</div>
+                <div class="module">太陽能逆變器</div>
+                <div class="module">風力發電機</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

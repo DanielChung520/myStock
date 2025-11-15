@@ -1,0 +1,9 @@
+code,parent,name,name_cn,type,region,area,leader,deputy
+1001,,Sales HQ,銷售總部,E,Aisa,23511新北市中和區建八路16號,Johnny,Allen
+1101,1001,BCN,大中華銷售總部,C,Aisa,23511新北市中和區建八路16號,Goden,Terrence
+1111,1101,TW,台灣區銷售總處,P,Aisa,10491台北市中山區濱江街152之6號,Emily,Rebecca
+1112,1101,SH,上海區銷售處,P,Aisa,中國上海市黄浦区淮海中路99号 邮政编码: 200021,Amy,Tiffany
+1113,1101,SZ,深圳銷售處,P,Aisa,"中國广东省深圳市龙华区 728, 民治大道728号 邮政编码: 518131",Ivy,Johnson
+1201,1001,NA,北美銷售總部,C,North America,"135-0-135-98 134th St, South Ozone Park, NY 11420美國",Lisa,Hanson
+1211,1201,NewYork,紐約銷售處,P,North America,"135-0-135-98 134th St, South Ozone Park, NY 11420美國",Merlin,Kitty
+1212,1201,Los Angeles,洛杉磯銷售處,P,North America,"12830 Columbia Way, Downey, CA 90242美國",Ryan,Monica

@@ -1,0 +1,74 @@
+{
+  "room_id": "test_room",
+  "messages": [
+    {
+      "timestamp": "2025-06-23T00:24:57.745126",
+      "role": "user",
+      "content": "這是一個測試消息",
+      "tags": [
+        "測試",
+        "用戶輸入",
+        "statement",
+        "neutral",
+        "軟體測試"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_vectorization_0_1750609517",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "軟體測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "軟體測試",
+            "statement",
+            "neutral",
+            "用戶輸入"
+          ],
+          "summary": "這是一個測試消息"
+        },
+        "analyzed_at": "2025-06-23T00:24:57.745137",
+        "vectorized_at": "2025-06-23T00:25:19.364956"
+      }
+    },
+    {
+      "timestamp": "2025-06-23T00:24:59.669453",
+      "role": "ai",
+      "content": "這是另一個測試消息",
+      "tags": [
+        "測試",
+        "statement",
+        "neutral",
+        "回應",
+        "軟體測試",
+        "AI回應"
+      ],
+      "status": "vectorized",
+      "vectorized": true,
+      "vector_id": "vec_test_user_vectorization_1_1750609519",
+      "metadata": {
+        "semantic_analysis": {
+          "topics": [
+            "軟體測試"
+          ],
+          "entities": [],
+          "sentiment": "neutral",
+          "intent": "statement",
+          "tags": [
+            "軟體測試",
+            "statement",
+            "neutral",
+            "AI回應"
+          ],
+          "summary": "這是另一個測試消息"
+        },
+        "analyzed_at": "2025-06-23T00:24:59.669461",
+        "vectorized_at": "2025-06-23T00:25:19.471106"
+      }
+    }
+  ]
+}
